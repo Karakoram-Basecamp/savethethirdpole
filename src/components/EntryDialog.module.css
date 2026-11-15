@@ -54,6 +54,21 @@
   background: var(--photo-base);
 }
 
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  background: #000;
+}
+
+.player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .body {
   display: grid;
   gap: var(--space-3);
@@ -96,4 +111,34 @@
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px) scale(0.98); }
   to { opacity: 1; transform: none; }
+}
+
+/* Photo-story thumbnails: equal squares, never stretched */
+.thumbs {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) clamp(1.25rem, 1rem + 2vw, 2rem) 0;
+  overflow-x: auto;
+}
+
+.thumb {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--accent-soft);
+  cursor: pointer;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbActive {
+  border-color: var(--accent);
 }

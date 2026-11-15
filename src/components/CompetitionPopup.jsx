@@ -79,7 +79,7 @@ export default function CompetitionPopup() {
           <ul className={styles.facts}>
             {COMPETITION.categories.map((c) => (
               <li key={c.id}>
-                <Icon name={c.icon} size={15} /> {c.label}
+                <Icon name={c.icon} size={15} /> {c.short || c.label}
               </li>
             ))}
           </ul>

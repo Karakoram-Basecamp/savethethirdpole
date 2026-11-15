@@ -5,36 +5,86 @@ import { COMPETITION } from '../data/competition.js';
 export const driveThumb = (id, width = 1600) => `https://drive.google.com/thumbnail?id=${id}&sz=w${width}`;
 export const driveView = (id) => `https://drive.google.com/file/d/${id}/view`;
 
-/** Maps a category label from the Sheet ("Photography") to its id ("photo"). */
-const categoryId = (label) =>
-  COMPETITION.categories.find((c) => c.label.toLowerCase() === String(label).toLowerCase() || c.id === label)?.id ?? 'photo';
+/**
+ * Video helpers for links people paste. Returns null for links that can't
+ * be embedded (Dropbox, Instagram…); those are shown as an "Open link" button.
+ */
+export function videoFromLink(link) {
+  if (!link) return null;
+  const yt = link.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+  if (yt) return { embed: `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0`, thumb: `https://img.youtube.com/vi/${yt[1]}/hqdefault.jpg` };
+  const vimeo = link.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeo) return { embed: `https://player.vimeo.com/video/${vimeo[1]}`, thumb: `https://vumbnail.com/${vimeo[1]}.jpg` };
+  const drive = link.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/);
+  if (drive) return { embed: `https://drive.google.com/file/d/${drive[1]}/preview`, thumb: driveThumb(drive[1]) };
+  return null;
+}
+
+/** Maps a category label from the Sheet ("Photography and Pictorial Story")
+ *  to its id ("photo"). Older names (e.g. "Photography", "Video") are matched
+ *  through each category's `aliases`. Unknown categories return null. */
+const categoryId = (label) => {
+  const l = String(label).trim().toLowerCase();
+  return (
+    COMPETITION.categories.find(
+      (c) => c.id === l || c.label.toLowerCase() === l || (c.aliases || []).some((a) => a.toLowerCase() === l)
+    )?.id ?? null
+  );
+};
+/** Entries from categories that no longer exist are left out of the gallery. */
+const known = (e) => e.category !== null;
 
 /** Converts one row from the Apps Script feed into a gallery entry. */
-const toEntry = (e) => ({
-  id: e.id,
-  title: e.title,
-  author: e.author,
-  location: e.location,
-  category: categoryId(e.category),
-  description: e.description,
-  text: e.text,
-  award: e.award,
-  date: e.date,
-  image: e.fileId ? driveThumb(e.fileId) : null,
-  fileUrl: e.fileId ? driveView(e.fileId) : null,
-  live: true,
-});
+const toEntry = (e) => {
+  const linked = videoFromLink(e.link);
+  // Current feed: fileIds/fileTypes arrays. Older feed: single fileId/fileType.
+  const ids = e.fileIds || (e.fileId ? [e.fileId] : []);
+  const types = e.fileTypes || (e.fileType ? [e.fileType] : []);
+  const firstVideo = ids.find((id, i) => String(types[i] || '').startsWith('video/'));
+  const pictures = ids.filter((id, i) => !String(types[i] || '').startsWith('video/'));
+  return {
+    id: e.id,
+    title: e.title,
+    author: e.team ? `${e.author} and team` : e.author,
+    location: e.location,
+    category: categoryId(e.category),
+    description: e.description,
+    placeDate: e.placeDate || '',
+    text: e.text || '',
+    award: e.award,
+    date: e.date,
+    image: pictures[0] ? driveThumb(pictures[0]) : firstVideo ? driveThumb(firstVideo) : linked?.thumb ?? null,
+    images: pictures.map((id) => driveThumb(id)),
+    fileUrl: ids[0] ? driveView(ids[0]) : null,
+    link: e.link || '',
+    // Something playable in the entry viewer: an uploaded video or a video link
+    embed: firstVideo ? `https://drive.google.com/file/d/${firstVideo}/preview` : linked?.embed ?? null,
+    live: true,
+  };
+};
 
-/**
- * useLiveEntries — loads entries submitted through the form, straight from
- * the Google Sheet (via the Apps Script web app). Refreshes every 2 minutes
- * while the page is open.
- *
- * @returns {{ entries: object[], status: 'off'|'loading'|'ready'|'error', refresh: Function }}
- */
+/** The last list that loaded is kept in the browser, so a slow or failed
+ *  request never empties the gallery (wrapped: storage can be blocked). */
+const STORE_KEY = `stp-entries-${COMPETITION.edition}`;
+const loadSaved = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+    return Array.isArray(raw) ? raw.map(toEntry).filter(known) : [];
+  } catch {
+    return [];
+  }
+};
+const save = (raw) => {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(raw));
+  } catch {
+    /* storage full or blocked: fine, the live list still shows */
+  }
+};
+
 export function useLiveEntries() {
   const endpoint = COMPETITION.submitEndpoint;
-  const [entries, setEntries] = useState([]);
+  const [entries, setEntries] = useState(() => (endpoint ? loadSaved() : []));
   const [status, setStatus] = useState(endpoint ? 'loading' : 'off');
 
   const refresh = useCallback(async () => {
@@ -42,10 +92,12 @@ export function useLiveEntries() {
     try {
       const res = await fetch(`${endpoint}?action=entries&t=${Date.now()}`);
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'Feed error');
-      setEntries(data.entries.map(toEntry));
+      if (!data.ok || !Array.isArray(data.entries)) throw new Error(data.error || 'Feed error');
+      setEntries(data.entries.map(toEntry).filter(known));
+      save(data.entries);
       setStatus('ready');
     } catch {
+      // Keep whatever is on screen; only report the problem.
       setStatus((s) => (s === 'ready' ? 'ready' : 'error'));
     }
   }, [endpoint]);

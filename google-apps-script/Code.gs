@@ -1,5 +1,5 @@
 /**
- * Save The Third Pole — Mountain Day Competition receiver
+ * Save the Third Pole — "Vanishing Ice, Rising Voices" competition receiver
  * ---------------------------------------------------------------------------
  * 1. Receives entries from the website form (POST), saves each uploaded file
  *    into a Google Drive folder (one subfolder per category) and logs every
@@ -17,10 +17,14 @@
 /** ID of the Drive folder that receives entries.
  *  Open the folder in Drive; the ID is the last part of the URL:
  *  https://drive.google.com/drive/folders/THIS_PART_IS_THE_ID */
-const FOLDER_ID = 'PASTE_YOUR_DRIVE_FOLDER_ID_HERE';
+const FOLDER_ID = '1AUiCPV0U7Ql0tcJvDWPY7B0QHjwU7U86';
+
+const SPREADSHEET_ID = '1EkaH9RKH-RmgC3mxOnbkvx1EtTV20tzm5d2Kn3tqT3o'
+
 
 /** Who is emailed when a new entry arrives (comma-separate several). Leave '' for none. */
-const NOTIFY_EMAIL = '';
+const NOTIFY_EMAIL = 'savethirdpole@gmail.com';
+
 
 /** Send entrants an automatic confirmation email? */
 const SEND_CONFIRMATION = true;
@@ -30,13 +34,20 @@ const SEND_CONFIRMATION = true;
  *          Winner / Runner-up are shown (review first). */
 const AUTO_PUBLISH = true;
 
-/** Largest accepted file, in MB (keep in step with maxFileMB on the website). */
-const MAX_FILE_MB = 8;
+/** Largest total upload per entry, in MB (keep in step with maxFileMB on the website). */
+const MAX_FILE_MB = 25;
+
+/** Most files one entry may include (photo stories: 6). */
+const MAX_FILES = 6;
+
+/** Name used in emails. */
+const COMPETITION_NAME = 'Vanishing Ice, Rising Voices';
 
 const SHEET_NAME = 'Entries';
 const HEADERS = [
-  'Received', 'Reference', 'Name', 'Email', 'Location', 'Category', 'Title',
-  'Description', 'Text', 'Under 18 (guardian consent)', 'File', 'File ID', 'File type', 'Status', 'Notes',
+  'Received', 'Reference', 'Name', 'Age', 'Country', 'City', 'Location', 'Email', 'Phone',
+  'Category', 'Title', 'Description', 'Place and date', 'Team members', 'Link',
+  'Under 18 (guardian consent)', 'File', 'File ID', 'File type', 'Status', 'Notes',
 ];
 
 /** Statuses that never appear on the website, and those that add a badge. */
@@ -46,85 +57,111 @@ const CACHE_KEY = 'public-entries';
 
 /** Handles a form submission (HTTP POST from the website). */
 function doPost(e) {
-  const lock = LockService.getScriptLock();
   try {
-    lock.waitLock(20000);
     const data = JSON.parse(e.postData.contents);
 
     // Spam trap: the hidden "website" field is only ever filled by bots.
     if (data.website) return json({ ok: true, id: 'IGNORED' });
 
-    const problem = validate(data);
+    // Older form versions sent one `file`; the current form sends `files`.
+    const files = (data.files || (data.file ? [data.file] : [])).filter((f) => f && f.data);
+    data.hasFiles = files.length > 0;
+
+    const problem = validate(data, files);
     if (problem) return json({ ok: false, error: problem });
 
     const id = makeReference();
-    let fileUrl = '';
-    let fileId = '';
-    let fileType = '';
+    const saved = files.length ? saveFiles(files, data, id) : [];
 
-    if (data.file && data.file.data) {
-      const bytes = Utilities.base64Decode(data.file.data);
-      if (bytes.length > MAX_FILE_MB * 1024 * 1024) {
-        return json({ ok: false, error: 'The file is larger than ' + MAX_FILE_MB + ' MB.' });
-      }
-      const folder = categoryFolder(data.category);
-      const safeName = (id + ' ' + data.name + ' - ' + data.title).replace(/[\\/:*?"<>|]+/g, '').slice(0, 120);
-      const extension = (data.file.name.match(/\.[a-z0-9]+$/i) || [''])[0];
-      const file = folder.createFile(Utilities.newBlob(bytes, data.file.type, safeName + extension));
-      file.setDescription('Mountain Day Competition entry ' + id + ' by ' + data.name + ' (' + data.email + ')');
-      // "Anyone with the link can view" so the website gallery can show it.
-      // (Only people with the link can open it; it is not listed publicly.)
-      try {
-        file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-      } catch (shareErr) {
-        console.warn('Could not share file publicly (check your Drive sharing policy): ' + shareErr);
-      }
-      fileUrl = file.getUrl();
-      fileId = file.getId();
-      fileType = data.file.type;
+    // Only the Sheet write is locked, so several uploads can run at once.
+    const lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      appendByHeader({
+        'Received': new Date(), 'Reference': id, 'Name': data.name, 'Age': data.age || '',
+        'Country': data.country || '', 'City': data.city || '', 'Location': data.location || '',
+        'Email': data.email || '', 'Phone': data.phone || '',
+        'Category': data.category, 'Title': data.title, 'Description': data.description || '',
+        'Place and date': data.placeDate || '', 'Team members': data.team || '', 'Link': data.link || '',
+        'Under 18 (guardian consent)': data.minor ? 'Yes' : 'No',
+        'File': saved.map((f) => f.url).join('\n'),
+        'File ID': saved.map((f) => f.id).join(','),
+        'File type': saved.map((f) => f.type).join(','),
+        'Status': 'New', 'Notes': '',
+      });
+      CacheService.getScriptCache().remove(CACHE_KEY); // so the gallery shows it at once
+    } finally {
+      lock.releaseLock();
     }
-
-    sheet().appendRow([
-      new Date(), id, data.name, data.email, data.location, data.category, data.title,
-      data.description || '', data.text || '', data.minor ? 'Yes' : 'No', fileUrl, fileId, fileType, 'New', '',
-    ]);
-    CacheService.getScriptCache().remove(CACHE_KEY); // so the gallery shows it at once
 
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail(NOTIFY_EMAIL, 'New competition entry ' + id + ': ' + data.title,
-        data.name + ' (' + data.location + ') entered "' + data.title + '" in ' + data.category + '.\n\n' +
-        (fileUrl ? 'File: ' + fileUrl + '\n' : '') + 'All entries: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+        data.name + ' (' + (data.location || '') + ') entered "' + data.title + '" in ' + data.category + '.\n\n' +
+        (saved.length ? 'Files:\n' + saved.map((f) => f.url).join('\n') + '\n' : '') +
+        (data.link ? 'Link: ' + data.link + '\n' : '') + 'All entries: ' + SpreadsheetApp.openById(SPREADSHEET_ID).getUrl());
     }
 
-    if (SEND_CONFIRMATION) {
-      MailApp.sendEmail(data.email, 'We received your Mountain Day Competition entry (' + id + ')',
+    if (SEND_CONFIRMATION && data.email) {
+      MailApp.sendEmail(data.email, 'We received your entry to ' + COMPETITION_NAME + ' (' + id + ')',
         'Dear ' + data.name.split(' ')[0] + ',\n\n' +
-        'Thank you for entering "' + data.title + '" in the ' + data.category + ' category of the ' +
-        'Save The Third Pole Mountain Day Competition.\n\nYour reference is ' + id + '. ' +
-        'Winners and featured entries will be announced on International Mountain Day, 11 December.\n\n' +
-        'With best wishes from the mountains,\nSave The Third Pole');
+        'Thank you for entering "' + data.title + '" in the ' + data.category + ' category of ' +
+        COMPETITION_NAME + ', the Save the Third Pole International Creative Competition 2026.\n\n' +
+        'Your reference is ' + id + '. Winners will be announced on International Mountain Day, 11 December 2026.\n\n' +
+        'With best wishes from the mountains,\nSave the Third Pole');
     }
 
     return json({ ok: true, id: id });
   } catch (err) {
     console.error(err);
     return json({ ok: false, error: 'The entry could not be saved. Please try again in a few minutes.' });
-  } finally {
-    lock.releaseLock();
   }
+}
+
+/** Saves the uploaded files in the category's folder; returns their details. */
+function saveFiles(files, data, id) {
+  const folder = categoryFolder(data.category);
+  const base = (id + ' ' + data.name + ' - ' + data.title).replace(/[\\/:*?"<>|]+/g, '').slice(0, 110);
+  return files.map((f, i) => {
+    const bytes = Utilities.base64Decode(f.data);
+    const extension = (String(f.name).match(/\.[a-z0-9]+$/i) || [''])[0];
+    const name = base + (files.length > 1 ? ' (' + (i + 1) + ')' : '') + extension;
+    const file = folder.createFile(Utilities.newBlob(bytes, f.type, name));
+    file.setDescription(COMPETITION_NAME + ' entry ' + id + ' by ' + data.name);
+    // "Anyone with the link can view" so the website gallery can show it.
+    // (Only people with the link can open it; it is not listed publicly.)
+    try {
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    } catch (shareErr) {
+      console.warn('Could not share file publicly (check your Drive sharing policy): ' + shareErr);
+    }
+    return { id: file.getId(), url: file.getUrl(), type: f.type };
+  });
 }
 
 /** GET ?action=entries → public gallery list. Plain GET → status check. */
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'entries') {
-    return json({ ok: true, entries: publicEntries() });
+    try {
+      return json({ ok: true, entries: publicEntries() });
+    } catch (err) {
+      // Always answer with JSON, so the website keeps its last good list
+      // instead of receiving an error page.
+      console.error(err);
+      return json({ ok: false, error: 'Entries could not be loaded.' });
+    }
   }
   return json({ ok: true, message: 'Save The Third Pole competition receiver is running.' });
 }
 
 /**
  * Builds the list shown on the website: newest first, without emails or
- * other private details. Cached for 60 seconds to keep the page fast.
+ * other private details.
+ *
+ * - Rows typed into the Sheet by hand are included too (they only need a
+ *   Title); they get a reference like ROW-12.
+ * - The list is cached for 60 seconds to keep the page fast. Google's cache
+ *   holds at most 100 KB per item; a bigger list is simply not cached
+ *   (this used to stop the feed and made entries vanish from the site).
  */
 function publicEntries() {
   const cache = CacheService.getScriptCache();
@@ -132,52 +169,72 @@ function publicEntries() {
   if (cached) return JSON.parse(cached);
 
   const rows = sheet().getDataRange().getValues();
-  const head = rows.shift().map(String);
-  const col = (name) => head.indexOf(name);
+  const head = rows.shift().map((h) => String(h).trim().toLowerCase());
+  const col = (name) => head.indexOf(name.toLowerCase());
   const c = {
     received: col('Received'), id: col('Reference'), name: col('Name'), location: col('Location'),
     category: col('Category'), title: col('Title'), description: col('Description'), text: col('Text'),
-    fileId: col('File ID'), fileType: col('File type'), status: col('Status'),
+    fileId: col('File ID'), fileType: col('File type'), status: col('Status'), link: col('Link'),
+    team: col('Team members'), placeDate: col('Place and date'),
   };
+  const get = (r, i) => (i === -1 ? '' : r[i]);
 
   const list = rows
-    .filter((r) => r[c.id])
-    .filter((r) => {
-      const status = String(r[c.status] || '').trim().toLowerCase();
+    .map((r, i) => ({ r: r, rowNumber: i + 2 }))
+    .filter((x) => String(get(x.r, c.title)).trim() || String(get(x.r, c.id)).trim())
+    .filter((x) => {
+      const status = String(get(x.r, c.status)).trim().toLowerCase();
       if (HIDDEN_STATUSES.indexOf(status) !== -1) return false;
       return AUTO_PUBLISH || status === 'approved' || AWARD_STATUSES.indexOf(status) !== -1;
     })
-    .map((r) => {
-      const status = String(r[c.status] || '').trim();
+    .map((x) => {
+      const r = x.r;
+      const status = String(get(r, c.status)).trim();
+      const received = get(r, c.received);
       return {
-        id: String(r[c.id]),
-        date: r[c.received] instanceof Date ? r[c.received].toISOString() : '',
-        author: String(r[c.name] || ''),
-        location: String(r[c.location] || ''),
-        category: String(r[c.category] || ''),
-        title: String(r[c.title] || ''),
-        description: String(r[c.description] || '').slice(0, 600),
-        text: String(r[c.text] || '').slice(0, 6000),
-        fileId: String(r[c.fileId] || ''),
-        fileType: String(r[c.fileType] || ''),
+        id: String(get(r, c.id)).trim() || 'ROW-' + x.rowNumber,
+        date: received instanceof Date ? received.toISOString() : '',
+        author: String(get(r, c.name)),
+        location: String(get(r, c.location)),
+        category: String(get(r, c.category)),
+        title: String(get(r, c.title)) || 'Untitled',
+        description: String(get(r, c.description)).slice(0, 500),
+        text: String(get(r, c.text)).slice(0, 2500),
+        fileIds: String(get(r, c.fileId)).split(',').map((x) => x.trim()).filter(String),
+        fileTypes: String(get(r, c.fileType)).split(',').map((x) => x.trim()),
+        team: String(get(r, c.team)) ? 'yes' : '',
+        placeDate: String(get(r, c.placeDate)).slice(0, 160),
+        link: String(get(r, c.link)),
         award: AWARD_STATUSES.indexOf(status.toLowerCase()) !== -1 ? status : '',
       };
     })
     .reverse()
-    .slice(0, 300);
+    .slice(0, 1000);
 
-  cache.put(CACHE_KEY, JSON.stringify(list), 60);
+  const payload = JSON.stringify(list);
+  if (payload.length < 95000) {
+    try {
+      cache.put(CACHE_KEY, payload, 60);
+    } catch (err) {
+      console.warn('Entries list not cached: ' + err);
+    }
+  }
   return list;
 }
 
 /* ---------- helpers ---------- */
 
-function validate(d) {
+function validate(d, files) {
   if (!d.name || d.name.length < 2) return 'Please enter your name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || '')) return 'Please enter a valid email address.';
+  const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email || '');
+  if (!hasEmail && !(d.phone && d.phone.length >= 7)) return 'Please give an email address or a contact number.';
   if (!d.category) return 'Please choose a category.';
   if (!d.title) return 'Please give your entry a title.';
-  if (!d.file && (!d.text || d.text.length < 40)) return 'Please attach your entry or paste your text.';
+  if (d.link && !/^https?:\/\/\S+\.\S+/i.test(d.link)) return 'Please paste the full link, starting with https://';
+  if (!files.length && !d.link) return 'Please upload your work or paste a link to it.';
+  if (files.length > MAX_FILES) return 'An entry can include up to ' + MAX_FILES + ' files.';
+  const total = files.reduce((sum, f) => sum + Math.ceil(String(f.data).length * 3 / 4), 0);
+  if (total > MAX_FILE_MB * 1024 * 1024) return 'Together the files are larger than ' + MAX_FILE_MB + ' MB.';
   return '';
 }
 
@@ -190,7 +247,7 @@ function categoryFolder(name) {
 
 /** Returns (creating if needed) the "Entries" sheet with a header row. */
 function sheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
@@ -199,6 +256,22 @@ function sheet() {
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
   }
   return sh;
+}
+
+/**
+ * Adds a row by column name, so the Sheet keeps working if you reorder
+ * columns. Any missing column (e.g. "Link" on an older Sheet) is added.
+ */
+function appendByHeader(values) {
+  const sh = sheet();
+  let head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  HEADERS.forEach((name) => {
+    if (head.indexOf(name) === -1) {
+      sh.getRange(1, head.length + 1).setValue(name).setFontWeight('bold');
+      head.push(name);
+    }
+  });
+  sh.appendRow(head.map((name) => (name in values ? values[name] : '')));
 }
 
 /** Short readable reference, e.g. MD26-7K3Q9. */
