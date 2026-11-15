@@ -5,6 +5,7 @@ import Vision from './pages/Vision.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Blog from './pages/Blog.jsx';
 import Contact from './pages/Contact.jsx';
+import Competition from './pages/Competition.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 /**
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="vision" element={<Vision />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="blog" element={<Blog />} />
+          <Route path="competition" element={<Competition />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>

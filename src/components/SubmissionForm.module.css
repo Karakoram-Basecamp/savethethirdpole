@@ -1,0 +1,305 @@
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.group legend {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.counter {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.over {
+  color: var(--status-alert);
+  font-weight: 700;
+}
+
+/* Category radio cards ------------------------------------------------------ */
+.cats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.cat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--glass-bg-strong);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--heading);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.cat input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cat svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.cat:hover {
+  border-color: var(--color-sky);
+}
+
+.cat:has(input:focus-visible) {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 2px;
+}
+
+.catActive {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* File drop zone ------------------------------------------------------------ */
+.label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.drop {
+  position: relative;
+  border: 2px dashed var(--color-sky);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dropError {
+  border-color: var(--status-alert);
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.drop:has(.fileInput:focus-visible) {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+}
+
+.dropInner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.dropInner svg {
+  color: var(--accent);
+}
+
+.dropInner strong {
+  color: var(--heading);
+  font-size: var(--fs-sm);
+}
+
+.fileInput:disabled + .dropInner {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  color: var(--accent);
+}
+
+.fileName {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.fileSize {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.remove {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--glass-bg-strong);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--status-alert);
+  cursor: pointer;
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* Checkboxes ---------------------------------------------------------------- */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+
+.check input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+/* Honeypot ------------------------------------------------------------------ */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.serverError {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--status-alert) 12%, transparent);
+  color: var(--status-alert);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.submit {
+  justify-self: start;
+  min-width: 200px;
+}
+
+.privacy {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  margin-top: calc(var(--space-3) * -1);
+}
+
+/* Success ------------------------------------------------------------------- */
+.success {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+}
+
+.success h3 {
+  font-size: var(--fs-xl);
+}
+
+.success p {
+  color: var(--text-muted);
+}
+
+.ref {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.successActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.check a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+@media (max-width: 640px) {
+  .row,
+  .cats {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .submit {
+    justify-self: stretch;
+  }
+}

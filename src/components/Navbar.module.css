@@ -125,6 +125,36 @@
   transform: translateX(-50%);
 }
 
+.badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+  color: var(--accent-contrast);
+  background: var(--accent);
+}
+
+/* Over the hero photo the accent blue can be dark; use white there */
+.nav:not(.solid) .badge {
+  color: var(--color-deep);
+  background: #ffffff;
+}
+
+/* Tighter links between tablet and wide desktop so all tabs fit on one line */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .link {
+    padding: 8px 9px;
+  }
+  .menu {
+    gap: var(--space-3);
+  }
+}
+
 .cta {
   min-height: 42px;
 }

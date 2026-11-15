@@ -10,6 +10,7 @@ import PostCard from '../components/PostCard.jsx';
 import PostReader from '../components/PostReader.jsx';
 import NewsletterForm from '../components/NewsletterForm.jsx';
 import Icon from '../components/Icon.jsx';
+import CompetitionPopup from '../components/CompetitionPopup.jsx';
 import { HERO_SLIDES, LOGO_SRC, img } from '../data/site.js';
 import { GALLERY, PILLARS, POSTS, REGION_STATS, REGION_STATS_SOURCE } from '../data/content.js';
 import styles from './Home.module.css';
@@ -146,6 +147,7 @@ export default function Home() {
       </section>
 
       <PostReader post={reading} onClose={closeReader} />
+      <CompetitionPopup />
     </>
   );
 }

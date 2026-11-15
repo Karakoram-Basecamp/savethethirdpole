@@ -116,6 +116,7 @@ export const NAV_LINKS = [
   { label: 'Vision', to: '/vision' },
   { label: 'Team', to: '/vision', hash: 'team' },
   { label: 'Dashboard', to: '/dashboard' },
+  { label: 'Competition', to: '/competition', badge: 'New' }, // remove `badge` when the competition ends
   { label: 'Blog', to: '/blog' },
   { label: 'Contact', to: '/contact' },
 ];

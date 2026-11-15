@@ -8,6 +8,7 @@ React 18 + Vite + React Router, styled with CSS Modules and global CSS custom pr
 | `/` | Full-screen parallax hero, mission pillars, animated statistics, field-photo carousel, parallax quote, latest stories, newsletter |
 | `/vision` | Vision, 2027–2030 roadmap, values, **Team** section (`/vision#team`): founder photo cards with profile pop-ups, open volunteer roles |
 | `/dashboard` | KPI counters, animated SVG chart, fund allocation bars, glacier watch table |
+| `/competition` | Mountain Day Competition: countdown, categories, rules, entry form (to Google Drive), entries gallery, embedded materials |
 | `/blog` | Featured article, category filter, article reader dialog, newsletter |
 | `/contact` | Validated contact form, ways to give (`/contact#donate`), Google Maps embed, FAQ accordion |
 
@@ -57,6 +58,16 @@ No. GitHub Pages only hosts websites, so `karakoram-basecamp.github.io` cannot r
 ### Contact form
 GitHub Pages has no server. Create a free form at a service such as Formspree, then in the repo go to
 **Settings → Secrets and variables → Actions → Variables → New repository variable**: `FORM_ENDPOINT` = your form URL. Push any change (or re-run the workflow) and the form sends real emails.
+
+## Mountain Day Competition
+Everything is in **`src/data/competition.js`**: dates, categories, prizes, rules, pop-up text, the guide link, hand-added entries and embedded materials.
+
+- **Instructions & ToR (Google Doc):** paste the Doc's share link into `guideUrl` (Doc → Share → "Anyone with the link" → Viewer). It then appears at the top of the competition page, in the hero, in the pop-up, under the rules and in the agreement checkbox.
+- **Pop-up:** shows on the home page once per visit while entries are open. Set `active: false` to switch the competition off; change `edition` for a new year.
+- **Submissions → Google Drive → gallery:** follow `google-apps-script/README.md` (about 5 minutes), then paste the web-app URL into `submitEndpoint`. Each entry's file lands in your Drive folder, a row is added to the Google Sheet, and the entry **appears in the gallery immediately**. The entrant sees it straight away; other visitors within about a minute.
+- **Moderating:** in the Sheet, set Status to `Hidden` to remove an entry, or `Winner` / `Runner-up` / `Featured` to add a badge. To review before anything goes public, set `AUTO_PUBLISH = false` in the script.
+- **Hand-added entries:** for entries sent another way, save the file in `public/competition/entries/` and add a block to `ENTRIES`.
+- **After the competition:** entries close automatically at `deadline`; remove `badge: 'New'` from the Competition link in `src/data/site.js`.
 
 ## Home background slideshow
 The home page background drifts slowly and cross-fades between photos every 7 seconds.

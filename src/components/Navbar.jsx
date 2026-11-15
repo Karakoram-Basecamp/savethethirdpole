@@ -81,6 +81,7 @@ export default function Navbar() {
                   aria-current={isActive(link) ? 'page' : undefined}
                 >
                   {link.label}
+                  {link.badge && <span className={styles.badge}>{link.badge}</span>}
                 </Link>
               </li>
             ))}
