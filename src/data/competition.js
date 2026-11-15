@@ -193,7 +193,7 @@ export const COMPETITION = {
    * feeds the live gallery. See google-apps-script/README.md, then paste
    * the URL here, e.g. 'https://script.google.com/macros/s/AKfy.../exec'
    */
-  submitEndpoint: '',
+  submitEndpoint: 'https://script.google.com/macros/s/AKfycbzO8c8FkJX6h2BO_Tzu8Pxa8W2fFQch-KRw2FcKpRInfeoKk2fP57nxR-DecjjDXd7Q/exec',
 
   /** Gallery: entries shown at first; with more, a random selection + "See all". */
   galleryFeatured: 20,
