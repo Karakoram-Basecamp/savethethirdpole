@@ -218,26 +218,26 @@ export const COMPETITION = {
  * The two entries below are EXAMPLES — delete them before launch.
  */
 export const ENTRIES = [
-  {
-    id: 'example-photo',
-    title: 'Morning light on the ice (example)',
-    author: 'Example entrant',
-    location: 'Hunza, Pakistan',
-    category: 'photo',
-    image: img(1018, 1200, 800), // e.g. asset('competition/entries/amina-batura.jpg')
-    // images: [asset('competition/entries/a.jpg'), asset('competition/entries/b.jpg')], // photo story
-    description: 'Example entry showing how a photo appears in the gallery. Replace with a real submission.',
-    award: 'Featured',
-  },
-  {
-    id: 'example-art',
-    title: 'The glacier my grandmother remembers (example)',
-    author: 'Example entrant',
-    location: 'Skardu, Pakistan',
-    category: 'art',
-    image: img(1043, 1200, 800),
-    description: 'Example art entry. Replace with a real submission.',
-  },
+  // {
+  //   id: 'example-photo',
+  //   title: 'Morning light on the ice (example)',
+  //   author: 'Example entrant',
+  //   location: 'Hunza, Pakistan',
+  //   category: 'photo',
+  //   image: img(1018, 1200, 800), // e.g. asset('competition/entries/amina-batura.jpg')
+  //   // images: [asset('competition/entries/a.jpg'), asset('competition/entries/b.jpg')], // photo story
+  //   description: 'Example entry showing how a photo appears in the gallery. Replace with a real submission.',
+  //   award: 'Featured',
+  // },
+  // {
+  //   id: 'example-art',
+  //   title: 'The glacier my grandmother remembers (example)',
+  //   author: 'Example entrant',
+  //   location: 'Skardu, Pakistan',
+  //   category: 'art',
+  //   image: img(1043, 1200, 800),
+  //   description: 'Example art entry. Replace with a real submission.',
+  // },
 ];
 
 /**
