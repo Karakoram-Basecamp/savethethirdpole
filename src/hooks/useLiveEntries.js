@@ -20,19 +20,26 @@ export function videoFromLink(link) {
   return null;
 }
 
-/** Maps a category label from the Sheet ("Photography and Pictorial Story")
- *  to its id ("photo"). Older names (e.g. "Photography", "Video") are matched
- *  through each category's `aliases`. Unknown categories return null. */
+/** Maps a category from the Sheet to its id. Accepts the full label, the
+ *  short name, older names (`aliases`) and common words, e.g. "Photo",
+ *  "Sketch" or "Film". Anything else stays visible under "All" (null). */
+const KEYWORDS = [
+  ['art', /art|sketch|paint|draw|illustrat|collage/],
+  ['photo', /photo|picture|pictorial/],
+  ['video', /video|film|skit|open|music|song|poem|poetry|spoken|dance|craft|model|install|writing/],
+];
 const categoryId = (label) => {
-  const l = String(label).trim().toLowerCase();
-  return (
-    COMPETITION.categories.find(
-      (c) => c.id === l || c.label.toLowerCase() === l || (c.aliases || []).some((a) => a.toLowerCase() === l)
-    )?.id ?? null
+  const l = String(label || '').trim().toLowerCase();
+  if (!l) return null;
+  const direct = COMPETITION.categories.find(
+    (c) => c.id === l || c.label.toLowerCase() === l || c.short?.toLowerCase() === l || (c.aliases || []).some((a) => a.toLowerCase() === l)
   );
+  if (direct) return direct.id;
+  const hit = KEYWORDS.find(([id, re]) => re.test(l) && COMPETITION.categories.some((c) => c.id === id));
+  return hit ? hit[0] : null;
 };
-/** Entries from categories that no longer exist are left out of the gallery. */
-const known = (e) => e.category !== null;
+/** Every row from the Sheet is shown; none are dropped for their category. */
+const known = () => true;
 
 /** Converts one row from the Apps Script feed into a gallery entry. */
 const toEntry = (e) => {
@@ -88,7 +95,10 @@ export function useLiveEntries() {
   const [status, setStatus] = useState(endpoint ? 'loading' : 'off');
 
   const refresh = useCallback(async () => {
-    if (!endpoint) return;
+    if (!endpoint) {
+      console.warn('[Competition] submitEndpoint is empty in src/data/competition.js: the gallery cannot load entries from the Google Sheet.');
+      return;
+    }
     try {
       const res = await fetch(`${endpoint}?action=entries&t=${Date.now()}`);
       const data = await res.json();

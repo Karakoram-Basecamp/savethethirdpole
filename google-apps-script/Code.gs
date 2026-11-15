@@ -25,7 +25,6 @@ const SPREADSHEET_ID = '1EkaH9RKH-RmgC3mxOnbkvx1EtTV20tzm5d2Kn3tqT3o'
 /** Who is emailed when a new entry arrives (comma-separate several). Leave '' for none. */
 const NOTIFY_EMAIL = 'savethirdpole@gmail.com';
 
-
 /** Send entrants an automatic confirmation email? */
 const SEND_CONFIRMATION = true;
 
@@ -150,6 +149,13 @@ function doGet(e) {
       return json({ ok: false, error: 'Entries could not be loaded.' });
     }
   }
+  if (e && e.parameter && e.parameter.action === 'debug') {
+    try {
+      return json(debugInfo());
+    } catch (err) {
+      return json({ ok: false, error: String(err) });
+    }
+  }
   return json({ ok: true, message: 'Save The Third Pole competition receiver is running.' });
 }
 
@@ -168,48 +174,30 @@ function publicEntries() {
   const cached = cache.get(CACHE_KEY);
   if (cached) return JSON.parse(cached);
 
-  const rows = sheet().getDataRange().getValues();
-  const head = rows.shift().map((h) => String(h).trim().toLowerCase());
-  const col = (name) => head.indexOf(name.toLowerCase());
-  const c = {
-    received: col('Received'), id: col('Reference'), name: col('Name'), location: col('Location'),
-    category: col('Category'), title: col('Title'), description: col('Description'), text: col('Text'),
-    fileId: col('File ID'), fileType: col('File type'), status: col('Status'), link: col('Link'),
-    team: col('Team members'), placeDate: col('Place and date'),
-  };
-  const get = (r, i) => (i === -1 ? '' : r[i]);
-
-  const list = rows
-    .map((r, i) => ({ r: r, rowNumber: i + 2 }))
-    .filter((x) => String(get(x.r, c.title)).trim() || String(get(x.r, c.id)).trim())
+  const list = sheetRecords()
     .filter((x) => {
-      const status = String(get(x.r, c.status)).trim().toLowerCase();
+      const status = x.status.toLowerCase();
       if (HIDDEN_STATUSES.indexOf(status) !== -1) return false;
       return AUTO_PUBLISH || status === 'approved' || AWARD_STATUSES.indexOf(status) !== -1;
     })
-    .map((x) => {
-      const r = x.r;
-      const status = String(get(r, c.status)).trim();
-      const received = get(r, c.received);
-      return {
-        id: String(get(r, c.id)).trim() || 'ROW-' + x.rowNumber,
-        date: received instanceof Date ? received.toISOString() : '',
-        author: String(get(r, c.name)),
-        location: String(get(r, c.location)),
-        category: String(get(r, c.category)),
-        title: String(get(r, c.title)) || 'Untitled',
-        description: String(get(r, c.description)).slice(0, 500),
-        text: String(get(r, c.text)).slice(0, 2500),
-        fileIds: String(get(r, c.fileId)).split(',').map((x) => x.trim()).filter(String),
-        fileTypes: String(get(r, c.fileType)).split(',').map((x) => x.trim()),
-        team: String(get(r, c.team)) ? 'yes' : '',
-        placeDate: String(get(r, c.placeDate)).slice(0, 160),
-        link: String(get(r, c.link)),
-        award: AWARD_STATUSES.indexOf(status.toLowerCase()) !== -1 ? status : '',
-      };
-    })
-    .reverse()
-    .slice(0, 1000);
+    .sort((p, q) => (q.time || 0) - (p.time || 0)) // newest first
+    .slice(0, 1000)
+    .map((x) => ({
+      id: x.id,
+      date: x.time ? new Date(x.time).toISOString() : '',
+      author: x.name,
+      location: x.location,
+      category: x.category,
+      title: x.title || 'Untitled',
+      description: x.description.slice(0, 500),
+      text: x.text.slice(0, 2500),
+      fileIds: x.fileIds,
+      fileTypes: x.fileTypes,
+      team: x.team ? 'yes' : '',
+      placeDate: x.placeDate.slice(0, 160),
+      link: x.link,
+      award: AWARD_STATUSES.indexOf(x.status.toLowerCase()) !== -1 ? x.status : '',
+    }));
 
   const payload = JSON.stringify(list);
   if (payload.length < 95000) {
@@ -220,6 +208,227 @@ function publicEntries() {
     }
   }
   return list;
+}
+
+/**
+ * Reads every entry from the entries tab as a clean record.
+ *
+ * Each row is read through the header row when that works. If a row's
+ * reference number isn't where the header says (because the Sheet got
+ * shifted), the row is read by finding its reference number (MD26-XXXXX)
+ * and the fields next to it instead. So entries still show on the website
+ * even when the Sheet layout is messy. Duplicate references are shown once.
+ */
+function sheetRecords() {
+  const src = readEntriesSheet();
+  const c = src.cols;
+  const get = (r, i) => (i === -1 || i >= r.length ? '' : r[i]);
+  const seen = {};
+  const out = [];
+
+  src.rows.forEach((r, i) => {
+    let rec = null;
+    const refByHeader = String(get(r, c.id)).trim();
+    if (REF_RE.test(refByHeader)) {
+      rec = recordFromColumns(r, c, get);
+    } else {
+      rec = parseEntryRow(r); // reference found somewhere else in the row
+      if (!rec && i > 0 && String(get(r, c.title)).trim() && !isHeaderRow(r)) {
+        rec = recordFromColumns(r, c, get); // row typed in by hand
+        rec.id = rec.id || 'ROW-' + (i + 1);
+      }
+    }
+    if (!rec || seen[rec.id]) return;
+    seen[rec.id] = true;
+    out.push(rec);
+  });
+  return out;
+}
+
+/** Builds a record from a row using the header-row column positions. */
+function recordFromColumns(r, c, get) {
+  let ids = String(get(r, c.fileId)).split(',').map((v) => v.trim()).filter(String);
+  if (!ids.length) ids = driveIds(String(get(r, c.file)));
+  const received = get(r, c.received);
+  return normaliseRecord({
+    received: received, id: String(get(r, c.id)).trim(), name: get(r, c.name),
+    location: String(get(r, c.location)).trim() || [get(r, c.city), get(r, c.country)].map(String).filter((v) => v.trim()).join(', '),
+    category: get(r, c.category), title: get(r, c.title), description: get(r, c.description),
+    text: get(r, c.text), fileIds: ids, fileTypes: String(get(r, c.fileType)).split(',').map((v) => v.trim()),
+    team: get(r, c.team), placeDate: get(r, c.placeDate), link: get(r, c.link), status: get(r, c.status),
+  });
+}
+
+/** Entry references look like MD26-7K3Q9. */
+const REF_RE = /^MD\d{2}-[A-Z0-9]{5}$/;
+
+/** True for a row that is (or contains) the column-name row. */
+function isHeaderRow(r) {
+  return r.some((v) => String(v).trim().toLowerCase() === 'reference');
+}
+
+/**
+ * Reads one row by locating its reference number, whatever column it is in.
+ * Understands both layouts this script has used:
+ *  - current:  Received, Reference, Name, Age, Country, City, Location, Email,
+ *              Phone, Category, Title, Description, Place and date,
+ *              Team members, Link, Under 18, File, File ID, File type, Status, Notes
+ *  - earlier:  Received, Reference, Name, Email, Location, Category, Title,
+ *              Description, Text/Link, Under 18, File, File ID, File type, Status, Notes
+ * Returns null when the row has no reference number.
+ */
+function parseEntryRow(r) {
+  const k = r.findIndex((v) => REF_RE.test(String(v).trim()));
+  if (k === -1) return null;
+  const at = (n) => (k + n < r.length ? r[k + n] : '');
+  const ageCell = String(at(2)).trim();
+  const isCurrent = /^\d{1,3}$/.test(ageCell) || (ageCell === '' && /@/.test(String(at(6))));
+
+  if (isCurrent) {
+    return normaliseRecord({
+      received: at(-1), id: String(at(0)).trim(), name: at(1), age: at(2), country: at(3), city: at(4),
+      location: String(at(5)).trim() || [at(4), at(3)].map(String).filter((v) => v.trim()).join(', '),
+      email: at(6), phone: at(7), category: at(8), title: at(9), description: at(10), placeDate: at(11),
+      team: at(12), link: at(13), minor: at(14), file: at(15),
+      fileIds: String(at(16)).split(',').map((v) => v.trim()).filter(String),
+      fileTypes: String(at(17)).split(',').map((v) => v.trim()), status: at(18), notes: at(19),
+    });
+  }
+  const extra = String(at(7)).trim();
+  return normaliseRecord({
+    received: at(-1), id: String(at(0)).trim(), name: at(1), email: at(2), location: at(3), city: at(3),
+    category: at(4), title: at(5), description: at(6),
+    link: /^https?:\/\//i.test(extra) ? extra : '', text: /^https?:\/\//i.test(extra) ? '' : extra,
+    minor: at(8), file: at(9), fileIds: String(at(10)).split(',').map((v) => v.trim()).filter(String),
+    fileTypes: String(at(11)).split(',').map((v) => v.trim()), status: at(12), notes: at(13),
+  });
+}
+
+/** Cleans up a record: strings, current category names, Drive IDs, time. */
+function normaliseRecord(x) {
+  const str = (v) => (v === undefined || v === null ? '' : String(v)).trim();
+  const received = x.received instanceof Date ? x.received : x.received ? new Date(x.received) : null;
+  let ids = (x.fileIds || []).filter(String);
+  if (!ids.length && x.file) ids = driveIds(str(x.file));
+  return {
+    received: received && !isNaN(received) ? received : '',
+    time: received && !isNaN(received) ? received.getTime() : 0,
+    id: str(x.id), name: str(x.name), age: str(x.age), country: str(x.country), city: str(x.city),
+    location: str(x.location), email: str(x.email), phone: str(x.phone),
+    category: currentCategory(str(x.category)), title: str(x.title), description: str(x.description),
+    text: str(x.text), placeDate: str(x.placeDate), team: str(x.team), link: str(x.link),
+    minor: str(x.minor), file: str(x.file), fileIds: ids, fileTypes: x.fileTypes || [],
+    status: str(x.status) || 'New', notes: str(x.notes),
+  };
+}
+
+/** Older category names → the current ones (so the gallery filters work). */
+const CATEGORY_NAMES = {
+  'photography': 'Photography and Pictorial Story',
+  'photo': 'Photography and Pictorial Story',
+  'art': 'Art and Sketch',
+  'art & illustration': 'Art and Sketch',
+  'video': 'Video Skits and Open Creative Expression',
+  'writing': 'Video Skits and Open Creative Expression',
+};
+function currentCategory(name) {
+  return CATEGORY_NAMES[name.toLowerCase()] || name;
+}
+
+/**
+ * Finds the tab that holds the entries. Uses the "Entries" tab when it has
+ * rows; otherwise the first tab whose header row has a title column (so rows
+ * typed into "Sheet1", or a Google Form "Form Responses 1" tab, also work).
+ * Returns the rows and the column positions.
+ */
+function readEntriesSheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const tabs = ss.getSheets();
+  const preferred = ss.getSheetByName(SHEET_NAME);
+  const ordered = preferred ? [preferred].concat(tabs.filter((t) => t.getSheetId() !== preferred.getSheetId())) : tabs;
+
+  for (let i = 0; i < ordered.length; i++) {
+    const sh = ordered[i];
+    if (sh.getLastRow() < 2) continue;
+    const rows = sh.getDataRange().getValues();
+    const cols = findColumns(rows[0]);
+    if (cols.title !== -1 || cols.id !== -1) return { sheet: sh, rows: rows, cols: cols };
+  }
+  const sh = sheet();
+  const rows = sh.getDataRange().getValues();
+  return { sheet: sh, rows: rows, cols: findColumns(rows[0] || []) };
+}
+
+/** Maps column headings to positions, accepting common alternative names. */
+function findColumns(headerRow) {
+  const norm = (v) => String(v).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const head = headerRow.map(norm);
+  // Exact heading first, then a heading that contains the word(s)
+  const find = (names, exactOnly) => {
+    for (let i = 0; i < names.length; i++) {
+      const k = head.indexOf(norm(names[i]));
+      if (k !== -1) return k;
+    }
+    if (exactOnly) return -1;
+    for (let i = 0; i < names.length; i++) {
+      const n = norm(names[i]);
+      const k = head.findIndex((h) => h.indexOf(n) !== -1);
+      if (k !== -1) return k;
+    }
+    return -1;
+  };
+  return {
+    received: find(['Received', 'Timestamp', 'Submitted', 'Date submitted']),
+    id: find(['Reference', 'Ref', 'Entry ID', 'ID'], true),
+    name: find(['Name', 'Full name', 'Participant name', 'Your name'], true),
+    location: find(['Location'], true),
+    city: find(['City', 'City or town']),
+    country: find(['Country', 'Country of residence']),
+    category: find(['Category']),
+    title: find(['Title', 'Entry title', 'Title of entry', 'Title of your entry']),
+    description: find(['Description']),
+    text: find(['Text'], true),
+    file: find(['File', 'Upload', 'Upload your entry', 'Attachment', 'Files'], true),
+    fileId: find(['File ID', 'File IDs'], true),
+    fileType: find(['File type', 'File types'], true),
+    status: find(['Status'], true),
+    link: find(['Link', 'Video link', 'URL', 'Link to your work']),
+    team: find(['Team members', 'Team']),
+    placeDate: find(['Place and date', 'Location and date', 'Where and when']),
+  };
+}
+
+/** Pulls Google Drive file IDs out of one cell of links. */
+function driveIds(text) {
+  const ids = [];
+  const re = /(?:\/d\/|[?&]id=)([\w-]{20,})/g;
+  let m;
+  while ((m = re.exec(text))) ids.push(m[1]);
+  return ids;
+}
+
+/**
+ * GET ?action=debug — what the gallery feed can see (no personal data):
+ * which tab it reads, its headings, which columns were recognised and how
+ * many entries would be shown.
+ */
+function debugInfo() {
+  const src = readEntriesSheet();
+  const recognised = {};
+  Object.keys(src.cols).forEach((k) => {
+    recognised[k] = src.cols[k] === -1 ? '(not found)' : String(src.rows[0][src.cols[k]]);
+  });
+  CacheService.getScriptCache().remove(CACHE_KEY);
+  return {
+    ok: true,
+    tabsInSpreadsheet: SpreadsheetApp.getActiveSpreadsheet().getSheets().map((t) => t.getName()),
+    tabUsed: src.sheet.getName(),
+    headings: src.rows[0] || [],
+    columnsRecognised: recognised,
+    dataRows: Math.max(0, src.rows.length - 1),
+    entriesShownOnWebsite: publicEntries().length,
+    autoPublish: AUTO_PUBLISH,
+  };
 }
 
 /* ---------- helpers ---------- */
@@ -247,15 +456,93 @@ function categoryFolder(name) {
 
 /** Returns (creating if needed) the "Entries" sheet with a header row. */
 function sheet() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(HEADERS);
-    sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    writeHeader(sh);
   }
   return sh;
+}
+
+/** Puts the column names in row 1 and styles them. */
+function writeHeader(sh) {
+  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+  sh.setFrozenRows(1);
+}
+
+/**
+ * Makes sure row 1 holds the column names. If row 1 holds an entry (that is
+ * what caused shifted rows before), a new row 1 with the names is inserted
+ * above it, so nothing is overwritten.
+ */
+function ensureHeader(sh) {
+  if (sh.getLastRow() === 0) {
+    writeHeader(sh);
+    return;
+  }
+  const first = String(sh.getRange(1, 1).getValue()).trim().toLowerCase();
+  if (first !== 'received') {
+    sh.insertRowBefore(1);
+    writeHeader(sh);
+  }
+}
+
+/**
+ * ▶ RUN THIS ONCE from the Apps Script editor to clean up the Sheet.
+ *
+ * - Keeps a full copy of the current tab as "Entries backup <date time>".
+ * - Finds every entry (by its MD26-XXXXX reference), wherever its cells
+ *   ended up, in both the earlier and the current layout.
+ * - Rewrites the "Entries" tab with one header row and one row per entry,
+ *   in date order, each value in the right column. Statuses you set
+ *   (Hidden, Winner…) and Notes are kept.
+ */
+function repairSheet() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sh = ss.getSheetByName(SHEET_NAME) || readEntriesSheet().sheet;
+    const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');
+    sh.copyTo(ss).setName(SHEET_NAME + ' backup ' + stamp);
+
+    const values = sh.getDataRange().getValues();
+    const seen = {};
+    const records = [];
+    values.forEach((r) => {
+      const rec = parseEntryRow(r);
+      if (rec && !seen[rec.id]) {
+        seen[rec.id] = true;
+        records.push(rec);
+      }
+    });
+    records.sort((p, q) => (p.time || 0) - (q.time || 0));
+
+    const rows = records.map((x) => [
+      x.received, x.id, x.name, x.age, x.country, x.city || '', x.location, x.email, x.phone,
+      x.category, x.title, x.description, x.placeDate, x.team, x.link, x.minor,
+      x.file || x.fileIds.map((id) => 'https://drive.google.com/file/d/' + id + '/view').join('\n'),
+      x.fileIds.join(','), x.fileTypes.filter(String).join(','), x.status, x.notes,
+    ]);
+
+    sh.clear();
+    if (sh.getMaxColumns() < HEADERS.length) sh.insertColumnsAfter(sh.getMaxColumns(), HEADERS.length - sh.getMaxColumns());
+    writeHeader(sh);
+    if (rows.length) sh.getRange(2, 1, rows.length, HEADERS.length).setValues(rows);
+    sh.getRange(2, 1, Math.max(rows.length, 1), 1).setNumberFormat('yyyy-mm-dd hh:mm');
+    // Remove the hundreds of empty rows/columns left over, keeping a little room.
+    const spareRows = sh.getMaxRows() - (rows.length + 1);
+    if (spareRows > 50) sh.deleteRows(rows.length + 52, spareRows - 50);
+    const spareCols = sh.getMaxColumns() - HEADERS.length;
+    if (spareCols > 0) sh.deleteColumns(HEADERS.length + 1, spareCols);
+    sh.autoResizeColumns(1, 3);
+
+    CacheService.getScriptCache().remove(CACHE_KEY);
+    console.log('Repaired: ' + rows.length + ' entries rewritten. Backup tab: ' + SHEET_NAME + ' backup ' + stamp);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /**
@@ -264,14 +551,17 @@ function sheet() {
  */
 function appendByHeader(values) {
   const sh = sheet();
-  let head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  ensureHeader(sh);
+  const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map((v) => String(v).trim());
   HEADERS.forEach((name) => {
     if (head.indexOf(name) === -1) {
       sh.getRange(1, head.length + 1).setValue(name).setFontWeight('bold');
       head.push(name);
     }
   });
-  sh.appendRow(head.map((name) => (name in values ? values[name] : '')));
+  // First column with each name wins, so duplicated headings can't shift data.
+  const row = head.map((name, i) => (head.indexOf(name) === i && name in values ? values[name] : ''));
+  sh.getRange(sh.getLastRow() + 1, 1, 1, row.length).setValues([row]);
 }
 
 /** Short readable reference, e.g. MD26-7K3Q9. */

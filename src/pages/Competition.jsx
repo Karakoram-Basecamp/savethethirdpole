@@ -27,8 +27,8 @@ const STEPS = [
 const TOP_MARK = Math.max(...COMPETITION.judging.map((j) => j.marks));
 const TOTAL_MARKS = COMPETITION.judging.reduce((sum, j) => sum + j.marks, 0);
 
-const categoryLabel = (id) => COMPETITION.categories.find((c) => c.id === id)?.label ?? id;
-const shortLabel = (id) => COMPETITION.categories.find((c) => c.id === id)?.short ?? categoryLabel(id);
+const categoryLabel = (id) => COMPETITION.categories.find((c) => c.id === id)?.label ?? 'Entry';
+const shortLabel = (id) => COMPETITION.categories.find((c) => c.id === id)?.short ?? 'Entry';
 
 /** How many entries the gallery shows before "See all". */
 const FEATURED = COMPETITION.galleryFeatured ?? 20;
