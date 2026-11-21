@@ -100,9 +100,9 @@ export const ORG = {
   legalName: 'SAVE THE THIRD POLE – Verein zum Schutz des Dritten Pols',
   tagline: 'Protecting the glaciers of the Hindu Kush–Karakoram–Himalaya',
   // TODO: replace with the association's real contact details before launch.
-  email: 'info@savethethirdpole.org',
+  email: 'savethirdpole@gmail.com',
   city: 'Salzburg, Austria',
-  fieldBase: 'Hunza Valley, Gilgit-Baltistan',
+  fieldBase: 'The Third Pole',
   founded: 2026,
   mapQuery: 'Salzburg, Austria',
 };
@@ -123,9 +123,9 @@ export const NAV_LINKS = [
 
 /** Social profiles — replace the generic platform URLs with your own handles. */
 export const SOCIAL_LINKS = [
-  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/' },
-  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/' },
-  { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/' },
-  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/' },
-  { label: 'X', icon: 'x', href: 'https://x.com/' },
+  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/savethethirdpole/' },
+  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/savethethirdpole/' },
+  { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@SaveTheThirdPole' },
+  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/savethethirdpole/' },
+  { label: 'X', icon: 'x', href: 'https://x.com/savethethirdpole/' },
 ];
