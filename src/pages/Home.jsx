@@ -1,4 +1,3 @@
-import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -6,13 +5,11 @@ import SectionHeader from '../components/SectionHeader.jsx';
 import StatsCounter from '../components/StatsCounter.jsx';
 import Carousel from '../components/Carousel.jsx';
 import ParallaxBand from '../components/ParallaxBand.jsx';
-import PostCard from '../components/PostCard.jsx';
-import PostReader from '../components/PostReader.jsx';
 import NewsletterForm from '../components/NewsletterForm.jsx';
 import Icon from '../components/Icon.jsx';
 import CompetitionPopup from '../components/CompetitionPopup.jsx';
 import { HERO_SLIDES, LOGO_SRC, img } from '../data/site.js';
-import { GALLERY, PILLARS, POSTS, REGION_STATS, REGION_STATS_SOURCE } from '../data/content.js';
+import { GALLERY, PILLARS, REGION_STATS, REGION_STATS_SOURCE } from '../data/content.js';
 import styles from './Home.module.css';
 
 /**
@@ -21,9 +18,6 @@ import styles from './Home.module.css';
  * → parallax statement → latest stories → newsletter signup.
  */
 export default function Home() {
-  const [reading, setReading] = useState(null);
-  const closeReader = useCallback(() => setReading(null), []);
-
   /** Smooth-scroll from the hero cue to the first section. */
   const scrollToMission = () => document.getElementById('mission')?.scrollIntoView({ behavior: 'smooth' });
 
@@ -38,7 +32,7 @@ export default function Home() {
             The Third Pole is melting. <em>We can still change what comes next.</em>
           </>
         }
-        subtitle="We monitor glaciers, teach mountain communities and prepare villages for floods across Gilgit-Baltistan, and we carry their voices to Europe."
+        // subtitle="We monitor glaciers, teach mountain communities and prepare villages for floods across Gilgit-Baltistan, and we carry their voices to Europe."
         scrollCue={
           <button type="button" className={styles.cue} onClick={scrollToMission} aria-label="Scroll to our mission">
             <span className={styles.cueLine} aria-hidden="true" />
@@ -82,7 +76,7 @@ export default function Home() {
       {/* Animated statistics ------------------------------------------- */}
       <section className="section section--tight" aria-labelledby="stats-title">
         <div className="container">
-          <SectionHeader id="stats-title" eyebrow="Why it matters" title="The Third Pole in four numbers" align="center" />
+          <SectionHeader id="stats-title" eyebrow="Why it matters" title="What is the Third Pole?" align="center" />
           <StatsCounter stats={REGION_STATS} source={REGION_STATS_SOURCE} />
         </div>
       </section>
@@ -111,27 +105,6 @@ export default function Home() {
         </Link>
       </ParallaxBand>
 
-      {/* Latest stories ------------------------------------------------- */}
-      <section className="section" aria-labelledby="latest-title">
-        <div className="container">
-          <div className={styles.rowHead}>
-            <SectionHeader id="latest-title" eyebrow="Latest stories" title="Notes from the ice" />
-            <Reveal>
-              <Link to="/blog" className="btn btn--glass">
-                All articles <Icon name="arrow-right" size={16} />
-              </Link>
-            </Reveal>
-          </div>
-          <div className="grid grid--3">
-            {POSTS.slice(0, 3).map((post, i) => (
-              <Reveal key={post.id} delay={i * 120}>
-                <PostCard post={post} onOpen={setReading} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Newsletter ----------------------------------------------------- */}
       <section className="section section--tight" aria-labelledby="newsletter-title">
         <div className="container">
@@ -146,7 +119,6 @@ export default function Home() {
         </div>
       </section>
 
-      <PostReader post={reading} onClose={closeReader} />
       <CompetitionPopup />
     </>
   );

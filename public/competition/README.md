@@ -89,7 +89,7 @@ Entries are encouraged to include the observations and knowledge of elders, herd
 2. Prepare the required file or accessible link, title and description for your category.
 3. Complete the [official online form](https://karakoram-basecamp.github.io/savethethirdpole/competition) with your full name, age, country and city of residence, email address or contact number, category, entry title and description.
 4. Attach the artwork or photographs, or provide an accessible video link. Check that the link can be viewed without signing in.
-5. Submit by **5 December 2026, 23:59 Salzburg time**. Late submissions may not be considered.
+5. Submit by **8 December 2026, 23:59 Salzburg time**. Late submissions may not be considered.
 
 ## How entries will be judged
 
@@ -114,9 +114,9 @@ A jury appointed by Save the Third Pole will assess eligible entries. The jury�
 | | |
 |---|---|
 | Competition launch | 15 November 2026 |
-| Submission deadline | 5 December 2026 |
-| Evaluation | 6–10 December 2026 |
-| Winners announced (International Mountain Day) | 11 December 2026 |
+| Submission deadline | 8 December 2026 |
+| Evaluation | 8–11 December 2026 |
+| Winners announced (International Mountain Day) | 12 December 2026 |
 
 ## Copyright and conditions
 

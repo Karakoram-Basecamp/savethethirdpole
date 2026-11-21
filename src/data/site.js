@@ -117,7 +117,7 @@ export const NAV_LINKS = [
   { label: 'Team', to: '/vision', hash: 'team' },
   { label: 'Dashboard', to: '/dashboard' },
   { label: 'Competition', to: '/competition', badge: 'New' }, // remove `badge` when the competition ends
-  { label: 'Blog', to: '/blog' },
+  { label: 'Karakorum-Basecamp', href: 'https://karakorumbasecamp.com/' },
   { label: 'Contact', to: '/contact' },
 ];
 

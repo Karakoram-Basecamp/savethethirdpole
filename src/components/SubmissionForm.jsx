@@ -242,7 +242,9 @@ export default function SubmissionForm({ onSubmitted }) {
         <p>
           We received <strong>“{values.title}”</strong> in {category.label}. Keep this reference: <strong className={styles.ref}>{result?.id}</strong>
         </p>
-        <p>Your entry is now in the gallery. Winners will be announced on International Mountain Day, 11 December.</p>
+        <p>Your entry is now in the gallery. Winners will be announced on International Mountain Day, 12 December. Although the mountain day is on 11
+          December, we will announce the winners on 12 December to give our team time to review all entries and select the winners. We will also contact the winners directly via email or phone.
+        </p>
         <div className={styles.successActions}>
           <button type="button" className="btn btn--primary" onClick={() => document.getElementById('entries')?.scrollIntoView({ behavior: 'smooth' })}>
             See it in the gallery <Icon name="arrow-right" size={16} />

@@ -12,7 +12,6 @@ const TITLES = {
   '/': 'Save The Third Pole',
   '/vision': 'Vision & Team · Save The Third Pole',
   '/dashboard': 'Impact Dashboard · Save The Third Pole',
-  '/blog': 'Blog · Save The Third Pole',
   '/competition': 'Mountain Day Competition · Save The Third Pole',
   '/contact': 'Contact · Save The Third Pole',
 };

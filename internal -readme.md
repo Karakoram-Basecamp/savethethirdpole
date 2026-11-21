@@ -103,3 +103,31 @@ src/
   data/         site.js (config), content.js (all copy and data)
   styles/       global.css (tokens, light/dark theme, utilities)
 ```
+
+WHere is the third pole
+
+Map and regions 
+
+What is Third Pole?
+
+Button Stats
+
+Mission:
+
+Save the Holy Mountains: The Importance of Indigenous Practices in the Age of Climate Change
+
+    Beyond data and facts, being an indigenous forum we advocate for the preservation of indigenous knowledge and respect for the sacred landcapes.
+    Indigenous communities in the Hindukush-Karakoram-Himalaya (HKH) region hold profound spiritual connections with their natural environment. Ancient rituals such as glacier grafting (merging black and white glaciers), ritualistic irrigation ceremonies (Rajaki/Il Khudai), and the preservation of sacred trees (e.g., junipers) reflect ancient climate-aware customs.
+    Adherence to these practices often surpasses compliance with government laws (e.g., Bhutan bans climbing above 6000m based on spiritual beliefs).
+
+Concept of Holy Mountains
+
+    Mountains in the HKH region are revered as sacred entities, often inhabited by fairies, spirits, or deities.
+    Local legends that highlight the sacredness of mountain landscapes — such as tales of fairies in meadows, ice peaks and prohibitions against killing mountain goats — illustrate a worldview where nature commands deep respect.
+    Rivers like the Indus and “Sujukum Chhishko”(Holy Mountains)  in burushaski, an indigenous language in karakoram“ were worshipped and protected through various forms of rituals.
+    The indigenous belief system of sacredness promotes a balanced ecosystem where humans, nature, and the universe coexist harmoniously
+    Today , mass tourism, and modernisation threaten this traditional knowledge.
+    Recent catastrophes in Pakistan highlight the urgency of revitalising and integrating indigenous insights into contemporary policies.
+    Viewing mountains as sacred and recognising indigenous communities as custodians of the environment are crucial for securing a sustainable future.
+
+We aim to educate public through sports activities and promote the cause of SAVE THE THIRD POLE. Our campaign is to raise awareness about ancient belief systems and indigenous knowledge, which offer effective environmental ethics founded on respect, harmony, and preservation. Reviving these traditions is indispensable amidst the climate crisis

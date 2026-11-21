@@ -105,7 +105,7 @@ function doPost(e) {
         'Dear ' + data.name.split(' ')[0] + ',\n\n' +
         'Thank you for entering "' + data.title + '" in the ' + data.category + ' category of ' +
         COMPETITION_NAME + ', the Save the Third Pole International Creative Competition 2026.\n\n' +
-        'Your reference is ' + id + '. Winners will be announced on International Mountain Day, 11 December 2026.\n\n' +
+        'Your reference is ' + id + '. Winners will be announced on International Mountain Day, 12 December 2026.\n\n' +
         'With best wishes from the mountains,\nSave the Third Pole');
     }
 

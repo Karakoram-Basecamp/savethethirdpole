@@ -38,6 +38,7 @@ export default function Navbar() {
 
   /** A link is active when both the path and (optional) hash match. */
   const isActive = (link) => {
+    if (!link.to) return false;
     if (link.hash) return pathname === link.to && hash === `#${link.hash}`;
     if (link.to === '/vision') return pathname === '/vision' && hash !== '#team';
     return pathname === link.to;
@@ -75,14 +76,20 @@ export default function Navbar() {
           <ul className={styles.links}>
             {NAV_LINKS.map((link, i) => (
               <li key={link.label} style={{ '--i': i }}>
-                <Link
-                  to={{ pathname: link.to, hash: link.hash ? `#${link.hash}` : '' }}
-                  className={`${styles.link} ${isActive(link) ? styles.active : ''}`}
-                  aria-current={isActive(link) ? 'page' : undefined}
-                >
-                  {link.label}
-                  {link.badge && <span className={styles.badge}>{link.badge}</span>}
-                </Link>
+                {link.href ? (
+                  <a className={styles.link} href={link.href}>
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link
+                    to={{ pathname: link.to, hash: link.hash ? `#${link.hash}` : '' }}
+                    className={`${styles.link} ${isActive(link) ? styles.active : ''}`}
+                    aria-current={isActive(link) ? 'page' : undefined}
+                  >
+                    {link.label}
+                    {link.badge && <span className={styles.badge}>{link.badge}</span>}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

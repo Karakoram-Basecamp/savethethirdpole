@@ -3,14 +3,13 @@ import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Vision from './pages/Vision.jsx';
 import Dashboard from './pages/Dashboard.jsx';
-import Blog from './pages/Blog.jsx';
 import Contact from './pages/Contact.jsx';
 import Competition from './pages/Competition.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 /**
  * App — route table.
- * Production uses BrowserRouter (clean URLs: /vision, /blog …). The static
+ * Production uses BrowserRouter (clean URLs: /vision, /dashboard …). The static
  * single-file preview uses MemoryRouter because it runs in a sandbox where
  * the URL path can't change.
  */
@@ -27,7 +26,6 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="vision" element={<Vision />} />
           <Route path="dashboard" element={<Dashboard />} />
-          <Route path="blog" element={<Blog />} />
           <Route path="competition" element={<Competition />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

@@ -370,7 +370,7 @@ textarea {
   transform: none;
 }
 
-/* Status pill (dashboard tables, blog tags) */
+/* Status pill (dashboard tables) */
 .pill {
   display: inline-flex;
   align-items: center;
