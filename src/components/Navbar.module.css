@@ -39,7 +39,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-5);
+  gap: var(--space-6);
+  /* Wider than the page content: logo further left, links further right */
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-left: max(28px, env(safe-area-inset-left, 0px));
+  padding-right: max(28px, env(safe-area-inset-right, 0px));
 }
 
 /* Brand ------------------------------------------------------------------- */
@@ -87,6 +93,7 @@
 }
 
 .link {
+  white-space: nowrap;
   position: relative;
   display: block;
   padding: 8px 14px;
@@ -125,6 +132,12 @@
   transform: translateX(-50%);
 }
 
+.ext {
+  margin-left: 3px;
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
 .badge {
   display: inline-block;
   margin-left: 5px;
@@ -146,7 +159,7 @@
 }
 
 /* Tighter links between tablet and wide desktop so all tabs fit on one line */
-@media (min-width: 961px) and (max-width: 1180px) {
+@media (min-width: 1181px) and (max-width: 1340px) {
   .link {
     padding: 8px 9px;
   }
@@ -205,7 +218,7 @@
 .burgerOpen span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
 
 /* Mobile / tablet menu ---------------------------------------------------- */
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .toggle {
     display: grid;
     color: inherit;
@@ -293,5 +306,209 @@
   .mark {
     width: 34px;
     height: 34px;
+  }
+}
+
+
+/* ── More space between menu items ─────────────────────────────────── */
+@media (min-width: 1181px) {
+  .links {
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .menu {
+    gap: var(--space-6);
+  }
+}
+
+/* ── Dropdown menus ──────────────────────────────────────────────────── */
+.hasSub {
+  position: relative;
+}
+
+.parentRow {
+  display: flex;
+  align-items: center;
+}
+
+.parentRow .link {
+  padding-right: 4px;
+}
+
+.subToggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.subToggle svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.subOpen .subToggle svg {
+  transform: rotate(180deg);
+}
+
+.subToggle:hover {
+  opacity: 1;
+}
+
+/* Desktop: floating panel under the item */
+@media (min-width: 1181px) {
+  .panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: -8px;
+    z-index: 5;
+    min-width: 270px;
+    padding: var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--heading);
+    box-shadow: 0 18px 40px -16px rgba(10, 28, 48, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s;
+  }
+
+  /* Invisible bridge so the panel stays open while the pointer moves down */
+  .panel::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -14px;
+    height: 14px;
+  }
+
+  /* Open only when chosen (hover, click or the arrow button), so a menu
+     never stays open after a link inside it has been used */
+  .subOpen .panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+.subList,
+.subSub {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.subLink,
+.subSubLink {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--heading);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.subLink:hover,
+.subSubLink:hover,
+.subActive {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.subNote {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Nested menu: Team groups, indented under Team */
+.nestedRow {
+  display: flex;
+  align-items: center;
+}
+
+.nestedRow .subLink {
+  flex: 1;
+}
+
+.nestedToggle {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.nestedToggle:hover {
+  opacity: 1;
+}
+
+.nestedToggle svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.nestedRowOpen .nestedToggle svg {
+  transform: rotate(180deg);
+}
+
+.subSub {
+  display: none;
+  margin: 0 0 var(--space-1) 14px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+
+.subSubOpen {
+  display: block;
+}
+
+.subSubLink {
+  padding: 6px 10px;
+  font-weight: 500;
+}
+
+/* Mobile / tablet: dropdowns become expandable sections */
+@media (max-width: 1180px) {
+  .parentRow {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  .parentRow .link {
+    flex: 1;
+    border-bottom: 0;
+  }
+  .subToggle {
+    width: 44px;
+    height: 44px;
+  }
+  .panel {
+    display: none;
+    padding: var(--space-2) 0 var(--space-3) var(--space-3);
+  }
+  .subOpen .panel {
+    display: block;
+  }
+  .subLink {
+    font-size: var(--fs-base);
   }
 }

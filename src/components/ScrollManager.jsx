@@ -1,17 +1,22 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { findActivity } from '../data/activities.js';
 
 /**
  * ScrollManager — handles scroll position on navigation.
  *  - New page without a hash → jump to top
- *  - Link with a hash (e.g. /vision#team) → smooth-scroll to that section,
+ *  - Link with a hash (e.g. /about#team) → smooth-scroll to that section,
  *    retrying briefly while the target page renders
  * Also keeps the document title in sync with the current page.
  */
 const TITLES = {
   '/': 'Save The Third Pole',
-  '/vision': 'Vision & Team · Save The Third Pole',
-  '/dashboard': 'Impact Dashboard · Save The Third Pole',
+  '/about': 'About us · Save The Third Pole',
+  '/about/vision': 'Our vision · Save The Third Pole',
+  '/about/mission': 'Our mission · Save The Third Pole',
+  '/about/team': 'Our team · Save The Third Pole',
+  '/activities': 'Activities · Save The Third Pole',
+  '/dashboard': 'Glacier Dashboard · Save The Third Pole',
   '/competition': 'Mountain Day Competition · Save The Third Pole',
   '/contact': 'Contact · Save The Third Pole',
 };
@@ -20,7 +25,9 @@ export default function ScrollManager() {
   const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
-    document.title = TITLES[pathname] || TITLES['/'];
+    // Activity pages (/activities/<slug>) take the activity's own title
+    const activity = pathname.startsWith('/activities/') && findActivity(pathname.split('/')[2]);
+    document.title = activity ? `${activity.title} · Save The Third Pole` : TITLES[pathname] || TITLES['/'];
   }, [pathname]);
 
   useEffect(() => {

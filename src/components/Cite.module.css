@@ -1,0 +1,17 @@
+.cite {
+  font-size: 0.62em;
+  font-weight: 700;
+  margin-left: 2px;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+.cite a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cite a:hover {
+  text-decoration: underline;
+  opacity: 1;
+}

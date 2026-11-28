@@ -1,0 +1,84 @@
+.account {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(45deg, #f2a65a, #d6336c 50%, #7048e8);
+}
+
+.who {
+  flex: 1;
+  min-width: 0;
+}
+
+.who h3 {
+  font-size: var(--fs-lg);
+}
+
+.who p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.text {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.profileFrame {
+  display: block;
+  width: 100%;
+  height: 640px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.postGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.postFrame {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  gap: var(--space-2);
+  min-height: 260px;
+  padding: var(--space-6);
+  border: 1px dashed var(--color-sky);
+  text-align: center;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.fallback span {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}

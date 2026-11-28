@@ -1,10 +1,12 @@
-import { BrowserRouter, MemoryRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
-import Vision from './pages/Vision.jsx';
+import About, { AboutMission, AboutTeam, AboutVision } from './pages/About.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Contact from './pages/Contact.jsx';
 import Competition from './pages/Competition.jsx';
+import Activities from './pages/Activities.jsx';
+import ActivityDetail from './pages/ActivityDetail.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 /**
@@ -24,7 +26,14 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="vision" element={<Vision />} />
+          <Route path="about" element={<About />} />
+          <Route path="about/vision" element={<AboutVision />} />
+          <Route path="about/mission" element={<AboutMission />} />
+          <Route path="about/team" element={<AboutTeam />} />
+          {/* Old address: /vision now lives on the About us page */}
+          <Route path="vision" element={<Navigate to="/about" replace />} />
+          <Route path="activities" element={<Activities />} />
+          <Route path="activities/:slug" element={<ActivityDetail />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="competition" element={<Competition />} />
           <Route path="contact" element={<Contact />} />

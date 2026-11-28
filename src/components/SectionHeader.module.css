@@ -6,9 +6,10 @@
 }
 
 .center {
-  margin-inline: auto;
-  text-align: center;
-  justify-items: center;
+  /* Left-aligned everywhere for a sideways, editorial layout */
+  margin-inline: 0;
+  text-align: left;
+  justify-items: start;
 }
 
 .title {

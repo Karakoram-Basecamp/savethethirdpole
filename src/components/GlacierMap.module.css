@@ -1,0 +1,392 @@
+/* Glacier map ------------------------------------------------------------------ */
+.wrap {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.switchLabel {
+  margin-right: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--heading);
+  cursor: pointer;
+}
+
+.chipOn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.mapFig {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--color-sky) 8%, transparent);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.glacier {
+  stroke: var(--bg);
+  stroke-width: 0.8;
+  cursor: pointer;
+  transition: opacity var(--dur) var(--ease);
+  outline: none;
+}
+
+.glacier:hover,
+.glacier:focus-visible,
+.glacierOn {
+  stroke: var(--status-warn);
+  stroke-width: 1.4;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--heading);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ramp {
+  flex: 0 0 140px;
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(207, 229, 250), rgb(22, 58, 95));
+}
+
+/* Side panel */
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-6);
+  align-items: start;
+  min-width: 0;
+}
+
+.detail {
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--accent);
+}
+
+.detailKicker {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.detail h3 {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-3);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+
+.stats dt {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.rank {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rankRow {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 6.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  font-size: var(--fs-sm);
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.rankOn .rankName {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.rankBar {
+  height: 8px;
+  background: var(--accent-soft);
+}
+
+.rankBar > span {
+  display: block;
+  height: 100%;
+  transition: width 0.5s var(--ease);
+}
+
+.rankVal {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* Aspect rose ------------------------------------------------------------------ */
+.roseFig {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.rose {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.ring,
+.axis {
+  fill: none;
+  stroke: var(--line);
+}
+
+.compass {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--text-muted);
+}
+
+.spoke {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.spokeOn {
+  stroke: var(--status-warn);
+  opacity: 1;
+}
+
+.tip {
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.roseHover {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--status-warn);
+}
+
+.roseList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.roseList span {
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+  cursor: default;
+}
+
+.roseList strong {
+  color: var(--heading);
+}
+
+.roseOn strong {
+  color: var(--status-warn);
+}
+
+/* Elevation chart ---------------------------------------------------------- */
+.elev {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.elevRows {
+  display: grid;
+}
+
+.elevRow,
+.elevAxis {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 8rem;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.elevRow {
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.elevName {
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.elevTrack {
+  position: relative;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 14.2857%);
+}
+
+.elevBar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(207, 229, 250), var(--accent));
+}
+
+.elevMean {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--status-warn);
+}
+
+.elevVals {
+  text-align: right;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.elevTicks {
+  position: relative;
+  height: 18px;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.elevTicks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.elevKey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.elevKeyBar,
+.elevKeyMean {
+  display: inline-block;
+  height: 10px;
+}
+
+.elevKeyBar {
+  width: 26px;
+  margin-left: 0;
+  background: linear-gradient(90deg, rgb(207, 229, 250), var(--accent));
+}
+
+.elevKeyMean {
+  width: 3px;
+  margin-left: var(--space-3);
+  background: var(--status-warn);
+}
+
+@media (max-width: 900px) {
+  .side,
+  .roseFig {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .rankRow,
+  .elevRow,
+  .elevAxis {
+    grid-template-columns: 5.5rem minmax(0, 1fr) 5.5rem;
+    gap: var(--space-2);
+  }
+  .elevVals {
+    font-size: var(--fs-xs);
+  }
+}

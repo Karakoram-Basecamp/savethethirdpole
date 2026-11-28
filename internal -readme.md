@@ -3,14 +3,21 @@
 React 18 + Vite + React Router, styled with CSS Modules and global CSS custom properties.
 
 ## Pages
-| Route | Contents |
-|---|---|
-| `/` | Full-screen parallax hero, mission pillars, animated statistics, field-photo carousel, parallax quote, latest stories, newsletter |
-| `/vision` | Vision, 2027–2030 roadmap, values, **Team** section (`/vision#team`): founder photo cards with profile pop-ups, open volunteer roles |
-| `/dashboard` | KPI counters, animated SVG chart, fund allocation bars, glacier watch table |
-| `/competition` | Mountain Day Competition: countdown, categories, rules, entry form (to Google Drive), entries gallery, embedded materials |
-| `/blog` | Featured article, category filter, article reader dialog, newsletter |
-| `/contact` | Validated contact form, ways to give (`/contact#donate`), Google Maps embed, FAQ accordion |
+Layout: "sideways" editorial style. Headings sit in a left column, content on the right, with no card boxes (`SideSection` component; `.glass` is now a flat panel with a thin rule).
+
+| Route | Contents | Edit content in |
+|---|---|---|
+| `/` | Hero slideshow, What is the Third Pole? (4 figures), Where is the Third Pole? (map), Why it matters (4 points), Highlights (activities marked `highlight: true`), Who we are, newsletter. Small citation numbers link straight to the source | `src/data/thirdpole.js`, `src/data/activities.js` |
+| `/about` | About us: who we are, mission, vision, Save the Holy Mountains, roadmap and commitments (placeholders, in `About.jsx`), **Team** (`/about#team`), volunteer roles. `/vision` redirects here | `src/data/thirdpole.js`, `src/data/content.js` |
+| `/activities` | What we do (6 streams), activities with photo placeholders (add `image:`), Instagram of @savethethirdpole and @karakorambasecamp | `src/data/activities.js` |
+| `/dashboard` | Glacier dashboard: Glacier Atlas (the only place it is embedded), outline map of the 10 largest glaciers coloured by area/elevation/range/slope, locator map, aspect rose, elevation profile, Randolph Glacier Inventory reference | `src/data/geo/top-glaciers.json` (from the Glacier-Web-Map repo) |
+| `/competition` | Vanishing Ice, Rising Voices: countdown, categories, judging, entry form (to Google Drive), live entries gallery | `src/data/competition.js` |
+| `/contact` | Contact form, ways to give (`/contact#donate`), map, FAQ | `src/data/content.js` |
+| KarakoramBaseCamp ↗ | Menu link to karakorumbasecamp.com (replaces the old Blog), opens in a new tab | `NAV_LINKS` in `src/data/site.js` |
+
+Maps are drawn in the browser with d3-geo from Natural Earth outlines (`world-atlas`), so they need no map service. To refresh the glacier outlines from the Glacier-Web-Map repo:
+`npx mapshaper Top_Glaciers.geojson -simplify 1.2% keep-shapes -o precision=0.0005 format=geojson src/data/geo/top-glaciers.json`
+(then reverse each ring's point order, as d3 expects clockwise outer rings).
 
 ## Run
 ```bash

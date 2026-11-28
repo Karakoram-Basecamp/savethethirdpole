@@ -274,13 +274,24 @@ textarea {
 /* 4. SHARED PRIMITIVES --------------------------------------------------- */
 
 /* Frosted glass panel — the core visual motif */
+/* Flat editorial panel (replaces the earlier frosted-glass cards):
+   no box, no shadow, no rounded corners; just a thin rule above, so content
+   lines up with the headings on the left. */
 .glass {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 0 !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* No lifting/floating on hover for flat panels */
+.glass:hover {
+  transform: none !important;
+  box-shadow: none !important;
 }
 
 /* Small uppercase label above headings */

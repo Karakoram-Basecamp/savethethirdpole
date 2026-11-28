@@ -800,3 +800,32 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Editorial restyle: no floating boxes, left-aligned ──────────────── */
+.strip {
+  margin-top: 0;
+  padding-top: var(--space-5);
+}
+
+.stripInner {
+  background: none;
+  padding-block: var(--space-4);
+}
+
+.step {
+  justify-items: start;
+  text-align: left;
+}
+
+.steps::before {
+  left: 0;
+  right: 0;
+}
+
+.prizes li {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding-inline: 0;
+}

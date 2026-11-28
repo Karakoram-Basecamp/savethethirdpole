@@ -70,3 +70,11 @@
     height: 360px;
   }
 }
+
+/* ── Editorial restyle: flat frame ─────────────────────────────────── */
+.wrap {
+  border-radius: 0;
+  box-shadow: none;
+  border-left: 0;
+  border-right: 0;
+}

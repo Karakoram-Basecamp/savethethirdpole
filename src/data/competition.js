@@ -249,10 +249,11 @@ export const ENTRIES = [
  */
 export const MATERIALS = [
   {
-    type: 'embed',
+    // The Glacier Atlas map itself is shown only on the Dashboard page.
+    type: 'link',
     title: 'Glacier Atlas: explore the glaciers before you create',
-    url: 'https://karakoram-basecamp.github.io/Glacier-Web-Map/',
-    caption: 'Our interactive 3D map of the ten largest glaciers of the Third Pole.',
+    url: 'https://karakoram-basecamp.github.io/savethethirdpole/dashboard',
+    caption: 'Our glacier dashboard with the interactive 3D map of the largest glaciers of the Karakoram.',
   },
   // To embed a PDF: save it as public/competition/rules.pdf, then remove the // below.
   // {

@@ -1,167 +1,171 @@
 import Hero from '../components/Hero.jsx';
 import Reveal from '../components/Reveal.jsx';
-import SectionHeader from '../components/SectionHeader.jsx';
-import AreaChart from '../components/AreaChart.jsx';
-import Icon from '../components/Icon.jsx';
+import SideSection from '../components/SideSection.jsx';
 import EmbedFrame from '../components/EmbedFrame.jsx';
-import { useInView } from '../hooks/useInView.js';
-import { useCountUp } from '../hooks/useCountUp.js';
+import ThirdPoleMap from '../components/ThirdPoleMap.jsx';
+import { AspectRose, ElevationChart, GLACIERS, GlacierMap } from '../components/GlacierMap.jsx';
+import Icon from '../components/Icon.jsx';
 import { img, MEDIA } from '../data/site.js';
-import { DASHBOARD_KPIS, FUND_ALLOCATION, GLACIER_WATCH, MONTHLY_REACH } from '../data/content.js';
 import styles from './Dashboard.module.css';
 
-/** Maps a glacier status to a pill colour class. */
-const STATUS_CLASS = {
-  Retreating: styles.statusWarn,
-  'Surge watch': styles.statusAlert,
-  Stable: styles.statusGood,
-};
+/** Randolph Glacier Inventory references (NSIDC recommended citation). */
+const RGI_LINKS = [
+  { label: 'RGI 7.0 dataset at the National Snow and Ice Data Center (NSIDC)', url: 'https://nsidc.org/data/nsidc-0770/versions/7' },
+  { label: 'Randolph Glacier Inventory on GLIMS', url: 'https://www.glims.org/RGI' },
+  { label: 'RGI 7.0 user guide (PDF)', url: 'https://zenodo.org/records/8362857/files/rgi_v7.0_user_guide_v1.0.pdf' },
+];
 
-/** KPI tile with its own count-up animation. */
-function Kpi({ label, value, delta, start }) {
-  const n = useCountUp(value, start, 1500);
-  return (
-    <div className={styles.kpi}>
-      <p className={styles.kpiLabel}>{label}</p>
-      <p className={styles.kpiValue}>{n.toLocaleString('en-US')}</p>
-      <p className={styles.kpiDelta}>
-        <Icon name="trend" size={14} /> {delta}
-      </p>
-    </div>
-  );
-}
-
-/** Horizontal bar list — fills animate when scrolled into view. */
-function Allocation({ items }) {
-  const [ref, inView] = useInView({ threshold: 0.3 });
-  return (
-    <ul ref={ref} className={styles.bars}>
-      {items.map((item, i) => (
-        <li key={item.label}>
-          <div className={styles.barHead}>
-            <span>{item.label}</span>
-            <strong>{item.value}%</strong>
-          </div>
-          <div className={styles.barTrack}>
-            <span
-              className={styles.barFill}
-              style={{ width: inView ? `${item.value}%` : 0, transitionDelay: `${i * 110}ms` }}
-            />
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const TOTAL_AREA = GLACIERS.reduce((sum, g) => sum + g.area, 0);
+const HIGHEST = GLACIERS.reduce((a, b) => (b.maxEle > a.maxEle ? b : a));
+const LOWEST = GLACIERS.reduce((a, b) => (b.minEle < a.minEle ? b : a));
 
 /**
- * Dashboard page — a transparent view of the association's activity.
- * All figures come from DASHBOARD_* in data/content.js (currently sample data).
+ * Dashboard — the glacier map dashboard. The Glacier Atlas web map lives
+ * only here, with maps and charts of the ten largest Karakoram glaciers
+ * and the Randolph Glacier Inventory as the reference dataset.
  */
 export default function Dashboard() {
-  const [kpiRef, kpiInView] = useInView({ threshold: 0.3 });
-
   return (
     <>
       <Hero
         size="page"
         image={img(1044, 2000, 1200)}
-        eyebrow="Impact dashboard"
-        title="Our work, in the open"
-        subtitle="What we monitored, who we reached and where every euro went this year."
+        eyebrow="Glacier dashboard"
+        title="The great glaciers of the Karakoram"
+        subtitle="Maps and figures for the ten largest glaciers at the heart of the Third Pole, from our Glacier Atlas."
       />
 
-      <section className="section" aria-labelledby="kpi-title">
+      {/* Headline figures ------------------------------------------------- */}
+      <section className="section section--tight" aria-label="Headline figures">
         <div className="container">
-          <div className={styles.head}>
-            <SectionHeader id="kpi-title" eyebrow="2026 at a glance" title="Key figures" />
-            <Reveal>
-              <span className={styles.sample}>
-                <Icon name="clock" size={14} /> Sample data · updated Oct 2026
-              </span>
-            </Reveal>
-          </div>
-
-          {/* KPI tiles */}
-          <div ref={kpiRef} className="grid grid--4">
-            {DASHBOARD_KPIS.map((k, i) => (
-              <Reveal key={k.label} delay={i * 100} className={`glass ${styles.tile}`}>
-                <Kpi {...k} start={kpiInView} />
-              </Reveal>
-            ))}
-          </div>
-
-          {/* Charts row */}
-          <div className={styles.charts}>
-            <Reveal className={`glass ${styles.panel}`}>
-              <div className={styles.panelHead}>
-                <h3>Workshop participants per month</h3>
-                <p>Schools, guide trainings and village meetings · Jan–Oct 2026</p>
-              </div>
-              <AreaChart data={MONTHLY_REACH} unit="participants" />
-            </Reveal>
-
-            <Reveal delay={150} className={`glass ${styles.panel}`}>
-              <div className={styles.panelHead}>
-                <h3>Where each euro goes</h3>
-                <p>Share of 2026 spending</p>
-              </div>
-              <Allocation items={FUND_ALLOCATION} />
-            </Reveal>
-          </div>
-
-          {/* Glacier Atlas — live web map (link set in MEDIA.glacierMap, data/site.js) */}
-          <Reveal className={`glass ${styles.panel} ${styles.mapPanel}`}>
-            <div className={styles.panelHead}>
-              <h3>Glacier Atlas</h3>
-              <p>{MEDIA.glacierMap.caption} Click a glacier to inspect it; Ctrl + drag to tilt.</p>
+          <dl className={styles.headline}>
+            <div>
+              <dt>Glaciers mapped</dt>
+              <dd>{GLACIERS.length}</dd>
             </div>
-            <EmbedFrame
-              src={MEDIA.glacierMap.url}
-              title={MEDIA.glacierMap.title}
-              openHref={MEDIA.glacierMap.url}
-              openLabel="Open full screen"
-              icon="pin"
-              className={styles.map}
-            />
-          </Reveal>
-
-          {/* Glacier watch list */}
-          <Reveal className={`glass ${styles.panel} ${styles.tablePanel}`}>
-            <div className={styles.panelHead}>
-              <h3>Glacier watch list</h3>
-              <p>Glaciers on our repeat-photography routes and their observed status</p>
+            <div>
+              <dt>Ice-covered area</dt>
+              <dd>{Math.round(TOTAL_AREA).toLocaleString('en-US')} km²</dd>
             </div>
-            <div className={styles.tableWrap}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th scope="col">Glacier</th>
-                    <th scope="col">Valley</th>
-                    <th scope="col">Last field visit</th>
-                    <th scope="col">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {GLACIER_WATCH.map((g) => (
-                    <tr key={g.name}>
-                      <th scope="row">{g.name}</th>
-                      <td>{g.valley}</td>
-                      <td>{g.lastVisit}</td>
-                      <td>
-                        <span className={`pill ${STATUS_CLASS[g.status]}`}>
-                          <span className={styles.statusDot} aria-hidden="true" />
-                          {g.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div>
+              <dt>Largest</dt>
+              <dd>
+                {GLACIERS[0].name} · {GLACIERS[0].area.toFixed(0)} km²
+              </dd>
             </div>
-          </Reveal>
+            <div>
+              <dt>Highest point</dt>
+              <dd>
+                {HIGHEST.maxEle.toLocaleString('en-US')} m · {HIGHEST.name}
+              </dd>
+            </div>
+            <div>
+              <dt>Lowest snout</dt>
+              <dd>
+                {LOWEST.minEle.toLocaleString('en-US')} m · {LOWEST.name}
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
+
+      {/* Glacier Atlas -------------------------------------------------------- */}
+      <SideSection
+        id="atlas-title"
+        eyebrow="Map 1 · Interactive"
+        title="Glacier Atlas"
+        intro="Explore the glaciers in 3D. Click a glacier to inspect it; hold Ctrl and drag to tilt the view."
+        spacing="tight"
+      >
+        <Reveal>
+          <EmbedFrame src={MEDIA.glacierMap.url} title={MEDIA.glacierMap.title} openHref={MEDIA.glacierMap.url} openLabel="Open full screen" icon="pin" className={styles.atlas} />
+        </Reveal>
+        <p className={styles.note}>{MEDIA.glacierMap.caption}</p>
+      </SideSection>
+
+      {/* Outline map with metrics --------------------------------------------- */}
+      <SideSection
+        id="glaciers-title"
+        eyebrow="Map 2 · Compare"
+        title="The ten largest glaciers"
+        intro="Colour the outlines by size, elevation or steepness, and click a glacier or a bar to see its figures."
+        spacing="tight"
+      >
+        <Reveal>
+          <GlacierMap />
+        </Reveal>
+      </SideSection>
+
+      {/* Locator ---------------------------------------------------------------- */}
+      <SideSection
+        id="locator-title"
+        eyebrow="Map 3 · Context"
+        title="Where they lie"
+        intro="All ten glaciers sit in the central Karakoram of Gilgit-Baltistan, the western heart of the Third Pole."
+        spacing="tight"
+      >
+        <Reveal>
+          <ThirdPoleMap focus={{ west: 73.4, east: 77.0, south: 35.3, north: 37.0, label: 'Glaciers on this page' }} />
+        </Reveal>
+      </SideSection>
+
+      {/* Aspect ----------------------------------------------------------------- */}
+      <SideSection
+        id="aspect-title"
+        eyebrow="Map 4 · Orientation"
+        title="Which way they face"
+        intro="Each spoke points in the mean direction a glacier faces; longer spokes are larger glaciers. Aspect shapes how much sun the ice receives."
+        spacing="tight"
+      >
+        <Reveal>
+          <AspectRose />
+        </Reveal>
+      </SideSection>
+
+      {/* Elevation ---------------------------------------------------------------- */}
+      <SideSection
+        id="elevation-title"
+        eyebrow="Profile"
+        title="From snout to summit"
+        intro="The lowest and highest points of each glacier, with its mean elevation. Low-lying tongues are the first to feel warming."
+        spacing="tight"
+      >
+        <Reveal>
+          <ElevationChart />
+        </Reveal>
+      </SideSection>
+
+      {/* Data source -------------------------------------------------------------- */}
+      <SideSection id="rgi-title" eyebrow="Data source" title="Randolph Glacier Inventory" spacing="tight">
+        <Reveal className={styles.rgi}>
+          <p>
+            The Glacier Atlas uses glacier outlines from the <strong>Randolph Glacier Inventory (RGI)</strong>, a global inventory of glacier outlines outside the
+            Greenland and Antarctic ice sheets, with one outline per glacier from around the year 2000, plus attributes such as area, elevation, slope and aspect.
+            Figures on this page come from the Atlas data; outlines are simplified for display.
+          </p>
+          <p className={styles.citation}>
+            RGI Consortium (2023). <em>Randolph Glacier Inventory – A Dataset of Global Glacier Outlines, Version 7.</em> NASA National Snow and Ice Data Center
+            Distributed Active Archive Center, Boulder, Colorado, USA.{' '}
+            <a href="https://doi.org/10.5067/F6JMOVY5NAVZ" target="_blank" rel="noopener noreferrer">
+              doi:10.5067/F6JMOVY5NAVZ
+            </a>
+          </p>
+          <ul className={styles.links}>
+            {RGI_LINKS.map((l) => (
+              <li key={l.url}>
+                <a href={l.url} target="_blank" rel="noopener noreferrer">
+                  <Icon name="link" size={15} /> {l.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="https://github.com/Karakoram-Basecamp/Glacier-Web-Map" target="_blank" rel="noopener noreferrer">
+                <Icon name="link" size={15} /> Glacier Atlas data and code on GitHub
+              </a>
+            </li>
+          </ul>
+        </Reveal>
+      </SideSection>
     </>
   );
 }

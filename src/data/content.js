@@ -143,6 +143,7 @@ export const VALUES = [
 export const TEAM = [
   {
     id: 'ajmal',
+    group: 'founders', // see TEAM_GROUPS
     name: 'M. Ajmal K. Masood',
     role: 'Founder',
     photo: 'images/team/ajmal.jpg',
@@ -160,6 +161,7 @@ export const TEAM = [
   },
   {
     id: 'muneer',
+    group: 'founders', // see TEAM_GROUPS
     name: 'Muneer Ahmed', 
     role: 'Co-founder',
     photo: 'images/team/muneer.jpg',
@@ -174,6 +176,7 @@ export const TEAM = [
   },
   {
     id: 'khizer',
+    group: 'founders', // see TEAM_GROUPS
     name: 'Khizer Zakir',
     role: 'Co-founder',
     photo: 'images/team/khizer.png',
@@ -188,6 +191,7 @@ export const TEAM = [
   },
   {
     id: 'mehtab',
+    group: 'leadership', // see TEAM_GROUPS
     name: 'Mehtab Hussain',
     role: 'Chief Technology Officer',
     photo: 'images/team/mehtab.jpg',
@@ -204,6 +208,7 @@ export const TEAM = [
 
   {
     id: 'bilal',
+    group: 'leadership', // see TEAM_GROUPS
     name: 'Bilal Pervaiz',
     role: 'Chief Science Officer',
     photo: 'images/team/bilal.jpg',
@@ -217,6 +222,17 @@ export const TEAM = [
     focus: ['Climate Change', 'Technology', 'Renewable Energy', 'Sustainable Development'],
     links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/bilalpervaiz/' }],
   },
+];
+
+/**
+ * Team groups: sub-sections of the Team page (and of the Team menu).
+ * Each member's `group` must match one of these ids. `volunteers` lists
+ * OPEN_ROLES below.
+ */
+export const TEAM_GROUPS = [
+  { id: 'founders', title: 'Founders', intro: 'The people who started Save The Third Pole.' },
+  { id: 'leadership', title: 'Leadership team', intro: 'Running our technology, science and day-to-day work.' },
+  { id: 'volunteers', title: 'Volunteers', intro: 'Roles open now. Most can be done part-time and remotely.' },
 ];
 
 /** Volunteer roles we are recruiting for (shown under the team). */

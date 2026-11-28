@@ -1,216 +1,92 @@
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-6);
-}
-
-.head > header {
-  margin-bottom: 0;
-}
-
-.sample {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  border: 1px dashed var(--color-sky);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-/* KPI tiles ------------------------------------------------------------------ */
-.tile {
-  padding: var(--space-5);
-  border-radius: var(--radius-md);
-}
-
-.kpi {
+/* Headline figures: one ruled row */
+.headline {
   display: grid;
-  gap: var(--space-2);
-}
-
-.kpiLabel {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-
-.kpiValue {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 1.8rem + 1.5vw, 3rem);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--heading);
-  font-variant-numeric: tabular-nums;
-}
-
-.kpiDelta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  color: var(--status-good);
-}
-
-/* Panels --------------------------------------------------------------------- */
-.charts {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: var(--space-5);
-  margin-block: var(--space-5);
-}
-
-.panel {
-  display: grid;
-  align-content: start;
-  gap: var(--space-5);
-  padding: var(--space-6) var(--space-5);
-  border-radius: var(--radius-md);
-  min-width: 0;
-}
-
-.panelHead {
-  display: grid;
-  gap: 4px;
-}
-
-.panelHead h3 {
-  font-size: var(--fs-lg);
-}
-
-.panelHead p {
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-
-/* Allocation bars ------------------------------------------------------------ */
-.bars {
-  display: grid;
-  gap: var(--space-4);
-  list-style: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 0;
-  padding: 0;
-}
-
-.barHead {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--fs-sm);
-  margin-bottom: 6px;
-}
-
-.barHead strong {
-  font-variant-numeric: tabular-nums;
-  color: var(--heading);
-}
-
-.barTrack {
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  overflow: hidden;
-}
-
-.barFill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, var(--color-sky), var(--accent));
-  transition: width 1.2s var(--ease);
-}
-
-/* Table ---------------------------------------------------------------------- */
-.tableWrap {
-  overflow-x: auto;
-}
-
-.table {
-  width: 100%;
-  min-width: 540px;
-  border-collapse: collapse;
-  font-size: var(--fs-sm);
-}
-
-.table th,
-.table td {
-  padding: 14px 12px;
-  text-align: left;
+  border-top: 2px solid var(--accent);
   border-bottom: 1px solid var(--line);
 }
 
-.table thead th {
+.headline > div {
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+}
+
+.headline > div + div {
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--line);
+}
+
+.headline dt {
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.table tbody th {
-  font-weight: 700;
+.headline dd {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
   color: var(--heading);
+  font-variant-numeric: tabular-nums;
 }
 
-.table tbody tr {
-  transition: background-color var(--dur) var(--ease);
+.atlas {
+  min-height: 520px;
+  border-radius: 0 !important;
 }
 
-.table tbody tr:hover {
-  background: var(--accent-soft);
+.note {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
 }
 
-.table tbody tr:last-child th,
-.table tbody tr:last-child td {
-  border-bottom: 0;
+.rgi {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 72ch;
 }
 
-.statusDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
+.citation {
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--accent);
+  font-size: var(--fs-sm);
 }
 
-.statusGood {
-  color: var(--status-good);
-  background: color-mix(in srgb, var(--status-good) 14%, transparent);
+.citation a {
+  color: var(--accent);
 }
 
-.statusWarn {
-  color: var(--status-warn);
-  background: color-mix(in srgb, var(--status-warn) 14%, transparent);
+.links {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.statusAlert {
-  color: var(--status-alert);
-  background: color-mix(in srgb, var(--status-alert) 14%, transparent);
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
 }
 
-/* Glacier Atlas map */
-.mapPanel {
-  margin-bottom: var(--space-5);
-}
-
-.map {
-  aspect-ratio: 16 / 9;
-  max-width: 100%;
-  min-height: 360px;
-  border-radius: var(--radius-sm);
-}
-
-@media (max-width: 640px) {
-  .map {
-    aspect-ratio: 4 / 5;
-  }
+.links a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 960px) {
-  .charts {
-    grid-template-columns: 1fr;
+  .headline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .headline > div,
+  .headline > div + div {
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }

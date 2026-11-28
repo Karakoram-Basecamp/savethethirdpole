@@ -1,0 +1,27 @@
+.img,
+.box {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.box {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--color-sky) 14%, transparent) 14px 15px),
+    color-mix(in srgb, var(--color-sky) 16%, var(--bg));
+}
+
+.box svg {
+  color: var(--accent);
+  opacity: 0.7;
+}

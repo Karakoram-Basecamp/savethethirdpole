@@ -1,123 +1,164 @@
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero.jsx';
 import Reveal from '../components/Reveal.jsx';
-import SectionHeader from '../components/SectionHeader.jsx';
-import StatsCounter from '../components/StatsCounter.jsx';
-import Carousel from '../components/Carousel.jsx';
-import ParallaxBand from '../components/ParallaxBand.jsx';
+import SideSection from '../components/SideSection.jsx';
+import ThirdPoleMap from '../components/ThirdPoleMap.jsx';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.jsx';
+import Cite from '../components/Cite.jsx';
 import NewsletterForm from '../components/NewsletterForm.jsx';
 import Icon from '../components/Icon.jsx';
 import CompetitionPopup from '../components/CompetitionPopup.jsx';
-import { HERO_SLIDES, LOGO_SRC, img } from '../data/site.js';
-import { GALLERY, PILLARS, REGION_STATS, REGION_STATS_SOURCE } from '../data/content.js';
+import { HERO_SLIDES, LOGO_SRC } from '../data/site.js';
+import { DECLINE, MOMENTUM, THIRD_POLE_FACTS, WHAT_TEXT, WHERE_DETAILS, WHO_WE_ARE_SHORT } from '../data/thirdpole.js';
+import { ACTIVITIES } from '../data/activities.js';
 import styles from './Home.module.css';
 
+/** Activities marked `highlight: true` in src/data/activities.js (max 3). */
+const HIGHLIGHTS = ACTIVITIES.filter((a) => a.highlight).slice(0, 3);
+
 /**
- * Home page
- * Hero → mission & pillars → regional statistics → field gallery carousel
- * → parallax statement → latest stories → newsletter signup.
+ * Home page — short and visual.
+ * Hero → What is the Third Pole? → Where is it? (map) → Why it matters
+ * → Highlights (activities) → Who we are → Newsletter.
+ * Text lives in src/data/thirdpole.js; highlights in src/data/activities.js.
  */
 export default function Home() {
-  /** Smooth-scroll from the hero cue to the first section. */
-  const scrollToMission = () => document.getElementById('mission')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
     <>
       <Hero
         images={HERO_SLIDES}
         logo={LOGO_SRC}
-        eyebrow="Hindu Kush · Karakoram · Himalaya"
+        eyebrow="Hindu Kush · Karakoram · Pamir · Himalaya"
         title={
           <>
             The Third Pole is melting. <em>We can still change what comes next.</em>
           </>
         }
-        // subtitle="We monitor glaciers, teach mountain communities and prepare villages for floods across Gilgit-Baltistan, and we carry their voices to Europe."
+        subtitle={WHO_WE_ARE_SHORT}
         scrollCue={
-          <button type="button" className={styles.cue} onClick={scrollToMission} aria-label="Scroll to our mission">
+          <button type="button" className={styles.cue} onClick={() => scrollTo('what')} aria-label="Scroll to: What is the Third Pole?">
             <span className={styles.cueLine} aria-hidden="true" />
             Scroll
           </button>
         }
       >
-        <Link to={{ pathname: '/contact', hash: '#donate' }} className="btn btn--primary">
-          <Icon name="heart" size={16} /> Support our work
-        </Link>
-        <Link to="/vision" className="btn btn--on-photo">
-          Our vision <Icon name="arrow-right" size={16} />
+        <button type="button" className="btn btn--primary" onClick={() => scrollTo('where')}>
+          <Icon name="pin" size={16} /> Where is the Third Pole?
+        </button>
+        <Link to="/about" className="btn btn--on-photo">
+          About us <Icon name="arrow-right" size={16} />
         </Link>
       </Hero>
 
-      {/* Mission + pillars --------------------------------------------- */}
-      <section id="mission" className="section" aria-labelledby="mission-title">
-        <div className="container">
-          <div className={styles.missionGrid}>
-            <SectionHeader
-              id="mission-title"
-              eyebrow="Our mission"
-              title="Protecting the ice that feeds Asia’s great rivers"
-              intro="The Hindu Kush–Karakoram–Himalaya holds more ice than anywhere outside the Arctic and Antarctic. We work where that ice meets daily life: in the valleys that drink from it, farm with it and live in the path of its floods."
-            />
-            <div className={styles.pillars}>
-              {PILLARS.map((p, i) => (
-                <Reveal key={p.title} delay={i * 120} className={`glass ${styles.pillar}`}>
-                  <span className={styles.pillarIcon}>
-                    <Icon name={p.icon} size={22} />
-                  </span>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </Reveal>
-              ))}
+      {/* What is the Third Pole? ------------------------------------------ */}
+      <SideSection anchor="what" id="what-title" eyebrow="The region" title="What is the Third Pole?">
+        <Reveal>
+          <p className={styles.lead}>
+            {WHAT_TEXT}
+            <Cite n={1} />
+          </p>
+        </Reveal>
+        <dl className={styles.facts}>
+          {THIRD_POLE_FACTS.map((f, i) => (
+            <Reveal key={f.label} delay={i * 80} className={styles.fact}>
+              <dt className={styles.factValue}>{f.value}</dt>
+              <dd className={styles.factLabel}>
+                {f.label}
+                <Cite n={f.cite} />
+              </dd>
+            </Reveal>
+          ))}
+        </dl>
+      </SideSection>
+
+      {/* Where is the Third Pole? ----------------------------------------- */}
+      <SideSection anchor="where" id="where-title" eyebrow="Map" title="Where is the Third Pole?" spacing="tight">
+        <Reveal>
+          <ThirdPoleMap />
+        </Reveal>
+        <dl className={styles.details}>
+          {WHERE_DETAILS.map((d) => (
+            <div key={d.term} className={styles.detail}>
+              <dt>{d.term}</dt>
+              <dd>
+                {d.text}
+                {d.cite && <Cite n={d.cite} />}
+              </dd>
             </div>
-          </div>
-        </div>
-      </section>
+          ))}
+        </dl>
+        <Link className={styles.textLink} to="/dashboard">
+          Explore the glaciers on our dashboard <Icon name="arrow-right" size={15} />
+        </Link>
+      </SideSection>
 
-      {/* Animated statistics ------------------------------------------- */}
-      <section className="section section--tight" aria-labelledby="stats-title">
-        <div className="container">
-          <SectionHeader id="stats-title" eyebrow="Why it matters" title="What is the Third Pole?" align="center" />
-          <StatsCounter stats={REGION_STATS} source={REGION_STATS_SOURCE} />
-        </div>
-      </section>
+      {/* Why it matters --------------------------------------------------- */}
+      <SideSection id="decline-title" eyebrow="Why it matters" title="A water tower in decline" tone="deep">
+        <ul className={styles.findings}>
+          {DECLINE.map((d, i) => (
+            <Reveal as="li" key={d.title} delay={i * 80} className={styles.finding}>
+              <h3>{d.title}</h3>
+              <p>
+                {d.text}
+                <Cite n={d.cite} />
+              </p>
+            </Reveal>
+          ))}
+        </ul>
+        <Reveal className={styles.momentum}>
+          <p>
+            {MOMENTUM.text}
+            <Cite n={MOMENTUM.cite} />
+          </p>
+        </Reveal>
+      </SideSection>
 
-      {/* Field gallery carousel ---------------------------------------- */}
-      <section className="section" aria-labelledby="gallery-title">
-        <div className="container">
-          <SectionHeader
-            id="gallery-title"
-            eyebrow="From the field"
-            title="Where we work"
-            intro="Photographs from our monitoring routes across Hunza, Nagar and Gojal."
-          />
+      {/* Highlights ------------------------------------------------------- */}
+      <SideSection id="highlights-title" eyebrow="Highlights" title="What we are doing">
+        <ul className={styles.highlights}>
+          {HIGHLIGHTS.map((a, i) => (
+            <Reveal as="li" key={a.title} delay={i * 90} className={styles.highlight}>
+              {/* Opens the activity's own page with its photo gallery */}
+              <Link to={`/activities/${a.slug}`} className={styles.highlightLink}>
+                <PhotoPlaceholder src={a.image} alt={a.title} ratio="4 / 3" />
+                <span className={styles.type}>{a.type}</span>
+                <h3>{a.title}</h3>
+                <p className={styles.when}>{a.date}</p>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+        <Link className={styles.textLink} to="/activities">
+          All activities <Icon name="arrow-right" size={15} />
+        </Link>
+      </SideSection>
+
+      {/* Who we are ------------------------------------------------------- */}
+      <section className={styles.who} aria-labelledby="who-title">
+        <div className={`container ${styles.whoInner}`}>
           <Reveal>
-            <Carousel slides={GALLERY} />
+            <span className="eyebrow">Who we are</span>
+            <h2 id="who-title" className={styles.whoText}>
+              Indigenous activists from Gilgit-Baltistan, speaking for the mountains we live with.
+            </h2>
+          </Reveal>
+          <Reveal delay={120} className={styles.whoActions}>
+            <Link to="/about" className="btn btn--primary">
+              About us <Icon name="arrow-right" size={16} />
+            </Link>
+            <Link to={{ pathname: '/contact', hash: '#donate' }} className="btn btn--glass">
+              <Icon name="heart" size={16} /> Support our work
+            </Link>
           </Reveal>
         </div>
       </section>
-
-      {/* Parallax statement -------------------------------------------- */}
-      <ParallaxBand image={img(1036, 2000, 1300)}>
-        <blockquote>“A glacier does not vanish overnight. It disappears one season at a time, while we are told there is still time.”</blockquote>
-        <cite>Save The Third Pole</cite>
-        <Link to="/vision" className="btn btn--on-photo">
-          Read our vision for 2030
-        </Link>
-      </ParallaxBand>
 
       {/* Newsletter ----------------------------------------------------- */}
-      <section className="section section--tight" aria-labelledby="newsletter-title">
-        <div className="container">
-          <Reveal className={`glass ${styles.newsletter}`}>
-            <div className={styles.newsletterText}>
-              <span className="eyebrow">Newsletter</span>
-              <h2 id="newsletter-title">Field updates, once a month</h2>
-              <p>Survey results, new photo pairs and ways to help, straight from the valleys to your inbox.</p>
-            </div>
-            <NewsletterForm />
-          </Reveal>
-        </div>
-      </section>
+      <SideSection id="newsletter-title" eyebrow="Newsletter" title="Updates, once a month" spacing="tight">
+        <NewsletterForm />
+      </SideSection>
 
       <CompetitionPopup />
     </>
