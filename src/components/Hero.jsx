@@ -6,17 +6,15 @@ import styles from './Hero.module.css';
 const SLIDE_MS = 7000;
 
 /**
- * Hero — background photo(s) with parallax, dark overlay and centred text.
+ * Hero — background image/video slides with parallax, dark overlay and text.
  *
- * With several `images`, the background becomes a slideshow: every photo
- * drifts slowly (a "Ken Burns" pan-and-zoom) and they cross-fade in turn.
- * The slideshow pauses while the browser tab is hidden and stays on the
- * first photo for visitors who prefer reduced motion.
+ * With several `images`, the background becomes a slideshow. Images drift
+ * slowly and cross-fade; video slides play muted while active.
  *
  * @param {'full'|'page'} [size='full'] `full` fills the viewport (home page);
  *        `page` is a shorter banner for inner pages.
  * @param {string} [image] A single background image URL (inner pages).
- * @param {{src:string, alt?:string, credit?:string, creditHref?:string}[]} [images]
+ * @param {{src:string, type?:'video', poster?:string, position?:string, alt?:string, credit?:string, creditHref?:string}[]} [images]
  *        Slides for the home slideshow (see HERO_SLIDES in data/site.js).
  * @param {string} eyebrow Small label above the title.
  * @param {ReactNode} title
@@ -31,7 +29,7 @@ export default function Hero({ size = 'full', image, images, eyebrow, title, sub
   const slides = images?.length ? images : [{ src: image, credit: credit?.text, creditHref: credit?.href }];
   const [index, setIndex] = useState(0);
 
-  // Advance the slideshow on a timer (only when there is more than one photo).
+  // Advance the slideshow on a timer (only when there is more than one slide).
   useEffect(() => {
     if (slides.length < 2) return undefined;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -49,10 +47,27 @@ export default function Hero({ size = 'full', image, images, eyebrow, title, sub
       <div ref={bgRef} className={styles.bg} aria-hidden="true">
         {slides.map((s, i) => (
           <div
-            key={s.src}
+            key={`${s.type || 'image'}:${s.src}`}
             className={`${styles.slide} ${i === index ? styles.slideActive : ''}`}
-            style={{ backgroundImage: `url(${s.src})` }}
-          />
+            style={s.type === 'video' ? undefined : {
+              backgroundImage: `url(${s.src})`,
+              backgroundPosition: s.position || 'center 35%',
+            }}
+          >
+            {s.type === 'video' && i === index && (
+              <video
+                src={s.src}
+                poster={s.poster || undefined}
+                muted
+                autoPlay
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                style={{ objectPosition: s.position || 'center 35%' }}
+              />
+            )}
+          </div>
         ))}
       </div>
       <div className={styles.overlay} aria-hidden="true" />
@@ -69,15 +84,15 @@ export default function Hero({ size = 'full', image, images, eyebrow, title, sub
 
       {scrollCue}
 
-      {/* Slide indicator — lets visitors jump to a photo */}
+      {/* Slide indicator — lets visitors jump to a background slide */}
       {slides.length > 1 && (
-        <div className={styles.dots} role="group" aria-label="Background photos">
+        <div className={styles.dots} role="group" aria-label="Background slides">
           {slides.map((s, i) => (
             <button
               key={s.src}
               type="button"
               className={`${styles.dot} ${i === index ? styles.dotActive : ''}`}
-              aria-label={`Show photo ${i + 1}: ${s.alt || 'background photo'}`}
+              aria-label={`Show background slide ${i + 1}: ${s.alt || 'background media'}`}
               aria-pressed={i === index}
               onClick={() => setIndex(i)}
             />
@@ -85,7 +100,7 @@ export default function Hero({ size = 'full', image, images, eyebrow, title, sub
         </div>
       )}
 
-      {/* Credit for the photo currently on screen */}
+      {/* Credit for the current background image */}
       {current.credit &&
         (current.creditHref ? (
           <a key={index} className={styles.credit} href={current.creditHref} target="_blank" rel="noopener noreferrer">

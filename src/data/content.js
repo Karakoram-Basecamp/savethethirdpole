@@ -44,20 +44,17 @@ export const PILLARS = [
 
 /**
  * Home-page slider. Each slide is one of:
- *   { type: 'video', ... }  plays MEDIA.video (hidden while its url is empty)
+ *   { type: 'video', ... }  one entry for each configured MEDIA.videos item
  *   { type: 'map', ... }    live Glacier Atlas map
  *   { src: '...', ... }     photo (default)
  * Reorder the entries to change the slide order.
  */
 export const GALLERY = [
-  {
+  ...MEDIA.videos.map((video) => ({
     type: 'video',
-    url: MEDIA.video.url,
-    poster: MEDIA.video.poster,
-    title: MEDIA.video.title,
+    ...video,
     place: 'Film',
-    caption: MEDIA.video.caption,
-  },
+  })),
   {
     type: 'map',
     url: MEDIA.glacierMap.url,

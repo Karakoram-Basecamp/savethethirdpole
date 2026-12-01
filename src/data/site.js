@@ -19,20 +19,30 @@ export const LOGO_SRC = asset('logo.png');
 /**
  * ── HOME BACKGROUND SLIDESHOW ───────────────────────────────────────────────
  * The home page background slowly drifts and cross-fades between these
- * photos (about 7 seconds each). Add as many as you like.
+ * images and videos (about 7 seconds each). Add as many as you like.
  *
- * TO ADD A PHOTO:
- *   1. Save it in  public/images/hero/  (landscape, ~2400 px wide, under 600 KB).
- *   2. Copy one block below and change the file name, alt text and credit:
+ * TO ADD AN IMAGE:
+ *   1. Save it in public/images/hero/ (landscape, ~2400 px wide, under 600 KB).
+ *   2. Copy an image block below and change the file name, alt text and credit:
  *        {
  *          src: asset('images/hero/batura-glacier.jpg'),
  *          alt: 'Batura Glacier in Upper Hunza',
  *          credit: 'Batura Glacier · Photo: Your Name',
  *          creditHref: '',          // optional link for the credit
+ *          position: '50% 35%',     // optional CSS background-position: x y
  *        },
+ *
+ * TO ADD A BACKGROUND VIDEO: save an MP4/WebM in public/videos/ and add
+ *   { type: 'video', src: asset('videos/glacier-film.mp4'),
+ *     poster: asset('images/hero/glacier-film-poster.jpg'),
+ *     alt: 'Glacier film', position: '50% 50%' }
+ * Videos play muted, looped and without controls while their slide is active.
+ *
+ * POSITION: use CSS x/y values such as 'center 30%' or '60% center'.
+ * Increase the second value to show more of the lower part of an image.
  *   3. Save, commit and push; the site updates in about a minute.
  *
- * TO REMOVE A PHOTO: delete its block. Order here = order on screen.
+ * TO REMOVE A SLIDE: delete its block. Order here = order on screen.
  * Credits are shown in the corner; keep them for any Creative Commons photo.
  */
 export const HERO_SLIDES = [
@@ -44,13 +54,36 @@ export const HERO_SLIDES = [
     alt: 'Rakaposhi, the snow-covered 7,788 m peak above the Nagar and Hunza valleys',
     credit: 'Rakaposhi · Photo: Thealimir, CC BY-SA, Wikimedia Commons',
     creditHref: 'https://commons.wikimedia.org/wiki/File:Rakaposhi_Mountain,_GB.jpg',
+    position: 'center 30%',
   },
   {
     // PLACEHOLDER — replace with your own glacier photo, e.g. asset('images/hero/passu-glacier.jpg')
-    src: img(1036, 2400, 1500),
-    alt: 'Snow-covered mountains in winter (placeholder)',
-    credit: 'Placeholder photo · replace in src/data/site.js',
+    src: asset('mountain.jpeg'),
+    alt: 'Somewhere in the Hunza Valley',
+    credit: 'M. Ajmal K. Masood, CC BY-SA',
     creditHref: '',
+    position: 'center 30%',
+  },
+  {
+    // Picsum placeholder — replace with an organisation photo before launch.
+    src: asset('public/1000161877.jpg.jpeg'),
+    alt: 'Placeholder background photo',
+    credit: 'Placeholder photo · replace with an organisation photo',
+    position: 'center 50%',
+  },
+  {
+    // Picsum placeholder — replace with an organisation photo before launch.
+    src: asset('public/1000223373.jpg.jpeg'),
+    alt: 'Placeholder background photo',
+    credit: 'Placeholder photo · replace with an organisation photo',
+    position: '58% center',
+  },
+  {
+    // Picsum placeholder — replace with an organisation photo before launch.
+    src: asset('public/1000272628.jpg.jpeg'),
+    alt: 'Placeholder background photo',
+    credit: 'Placeholder photo · replace with an organisation photo',
+    position: 'center 50%',
   },
 ];
 
@@ -62,13 +95,13 @@ export const HERO_PHOTO = HERO_SLIDES[0];
  * Change the links here; the Dashboard and the home-page slider update.
  *
  * glacierMap.url  The Glacier Atlas web map (embedded live).
- * video.url       Paste a YouTube or Vimeo link, e.g.
+ * videos          Add any number of films; paste a YouTube or Vimeo link, e.g.
  *                   'https://www.youtube.com/watch?v=XXXXXXXXXXX'
  *                   'https://youtu.be/XXXXXXXXXXX'
  *                   'https://vimeo.com/123456789'
  *                 or a video file you put in public/videos/, e.g.
  *                   asset('videos/glaciers.mp4')
- *                 Leave it '' and the video slide is simply hidden.
+ *                 Leave url '' and that video is hidden from the home gallery.
  */
 export const MEDIA = {
   glacierMap: {
@@ -76,12 +109,14 @@ export const MEDIA = {
     title: 'Glacier Atlas: the ten largest glaciers of the Third Pole',
     caption: 'Explore Baltoro, Biafo, Hispar and seven more glaciers in 3D, using outlines from the Randolph Glacier Inventory.',
   },
-  video: {
-    url: '', // ← paste your video link here
-    title: 'Save The Third Pole: why the glaciers matter',
-    caption: 'Our short film from the Karakoram.',
-    poster: '', // optional cover image for .mp4 files, e.g. asset('videos/poster.jpg')
-  },
+  videos: [
+    {
+      url: '', // Paste a YouTube/Vimeo link or asset('videos/film.mp4')
+      title: 'Save The Third Pole: why the glaciers matter',
+      caption: 'Our short film from the Karakoram.',
+      poster: '', // Optional cover image for .mp4 files, e.g. asset('videos/poster.jpg')
+    },
+  ],
 };
 
 /** Turns any YouTube/Vimeo link into its embeddable URL. Returns null for
@@ -125,8 +160,8 @@ export const NAV_LINKS = [
 /** Social profiles — replace the generic platform URLs with your own handles. */
 export const SOCIAL_LINKS = [
   { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/savethethirdpole/' },
-  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/savethethirdpole/' },
+  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/people/Save-The-Third-Pole/61596734744094/' },
   { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@SaveTheThirdPole' },
-  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/savethethirdpole/' },
-  { label: 'X', icon: 'x', href: 'https://x.com/savethethirdpole/' },
+  // { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/savethethirdpole/' },
+  // { label: 'X', icon: 'x', href: 'https://x.com/savethethirdpole/' },
 ];

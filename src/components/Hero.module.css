@@ -45,6 +45,12 @@
   will-change: opacity, transform;
 }
 
+.slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Alternate the drift direction so consecutive photos move differently */
 .slide:nth-child(even) {
   animation-name: driftAlt;
