@@ -171,6 +171,7 @@ export default function Competition() {
     return [...pinned, ...rest].slice(0, Math.max(FEATURED, pinned.length));
   }, [shown, showAll]);
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const topPrize = COMPETITION.prizes.find((prize) => prize.amount);
 
   return (
     <>
@@ -181,6 +182,13 @@ export default function Competition() {
         title={COMPETITION.title}
         subtitle={COMPETITION.tagline}
       >
+        {topPrize && (
+          <div className={styles.heroPrize} aria-label={`${topPrize.amount} ${topPrize.place.toLowerCase()}`}>
+            <Icon name="trophy" size={26} />
+            <span className={styles.heroPrizeLabel}>{topPrize.place}</span>
+            <strong className={styles.heroPrizeAmount}>{topPrize.amount}</strong>
+          </div>
+        )}
         {isOpen && (
           <button type="button" className="btn btn--primary" onClick={() => scrollTo('enter')}>
             <Icon name="upload" size={16} /> Enter now
@@ -375,7 +383,10 @@ export default function Competition() {
                 {COMPETITION.prizes.map((p) => (
                   <li key={p.place}>
                     <strong>{p.place}</strong>
-                    <span>{p.text}</span>
+                    <span>
+                      {p.amount && <strong className={styles.prizeAmount}>{p.amount}</strong>}
+                      {p.text}
+                    </span>
                   </li>
                 ))}
               </ul>

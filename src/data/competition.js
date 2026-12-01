@@ -35,9 +35,9 @@ export const COMPETITION = {
   launchDate: '2026-11-15',
   /** Entries close at this moment. The guide says "Submission deadline: 5 December 2026". */
   deadline: '2026-12-08T23:59:00+01:00',
-  evaluation: '8–11 December 2026',
+  evaluation: '8–14 December 2026',
   /** International Mountain Day: winners announced. */
-  eventDate: '2026-12-12',
+  eventDate: '2026-12-15',
 
   /** Ideas your entry can explore (from the guide). */
   themeIdeas: [
@@ -149,7 +149,7 @@ export const COMPETITION = {
   ],
 
   prizes: [
-    { place: 'Winner in each category', text: 'PKR 20,000 first prize' },
+    { place: 'Winner in each category', amount: 'PKR 20,000', text: 'first prize' },
     { place: 'Eligible participants', text: 'Digital certificate of participation' },
     { place: 'Selected entries', text: 'Online exhibition and Save the Third Pole platforms' },
   ],

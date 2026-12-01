@@ -22,7 +22,7 @@ export const LOGO_SRC = asset('logo.png');
  * images and videos (about 7 seconds each). Add as many as you like.
  *
  * TO ADD AN IMAGE:
- *   1. Save it in public/images/hero/ (landscape, ~2400 px wide, under 600 KB).
+ *   1. Save it in public/images/hero/ (long edge ~2200 px, under 600 KB).
  *   2. Copy an image block below and change the file name, alt text and credit:
  *        {
  *          src: asset('images/hero/batura-glacier.jpg'),
@@ -65,25 +65,25 @@ export const HERO_SLIDES = [
     position: 'center 30%',
   },
   {
-    // Picsum placeholder — replace with an organisation photo before launch.
+    // Background photo supplied by Karakoram Basecamp.
     src: asset('1000161877.jpg.jpeg'),
-    alt: 'Placeholder background photo',
+    alt: 'Mountain landscape photograph',
     credit: 'karakorumbasecamp, CC BY-SA, via https://karakorumbasecamp.com/',
     creditHref: '',
     position: 'center 50%',
   },
   {
-    // Picsum placeholder — replace with an organisation photo before launch.
+    // Background photo supplied by Karakoram Basecamp.
     src: asset('1000223373.jpg.jpeg'),
-    alt: 'Placeholder background photo',
+    alt: 'Mountain landscape photograph',
     credit: 'karakorumbasecamp, CC BY-SA, via https://karakorumbasecamp.com/',
     creditHref: '',
     position: '58% center',
   },
   {
-    // Picsum placeholder — replace with an organisation photo before launch.
+    // Background photo supplied by Karakoram Basecamp.
     src: asset('1000272628.jpg.jpeg'),
-    alt: 'Placeholder background photo',
+    alt: 'Mountain landscape photograph',
     credit: 'karakorumbasecamp, CC BY-SA, via https://karakorumbasecamp.com/',
     creditHref: '',
     position: 'center 50%',

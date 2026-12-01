@@ -12,23 +12,23 @@
  *                 text: 'One or two sentences.',
  *                 link: '/competition' or 'https://…', // optional
  *                 linkLabel: 'Read more',              // optional
- *                 image: asset('images/activities/passu-walk.jpg'), // cover photo, optional
+ *                 image: asset('activity/passu-walk.jpg'), // cover photo, optional
  *                 highlight: true,  // also show it on the Home page
  *                 slug: 'passu-glacier-walk', // its page: /activities/passu-glacier-walk
  *                 gallery: [         // photos on its page (placeholders until added)
- *                   { src: asset('images/activities/passu-1.jpg'), caption: 'Setting off from Passu' },
+ *                   { src: asset('activity/passu-1.jpg'), caption: 'Setting off from Passu' },
  *                 ],
  *               },
  *             Each activity gets its own page (and an entry in the Activities
  *             menu) with its details and a photo gallery.
- *             Photos: save them in public/images/activities/ (landscape,
+ *             Photos: save them in public/activity/ (landscape,
  *             about 1200 px wide). Until a photo is added, a placeholder shows.
  * INSTAGRAM   accounts shown with their latest posts (profile embeds). To show
  *             particular posts instead, add their links to `posts`, e.g.
  *             'https://www.instagram.com/p/DAbC123xyz/'.
  */
 
-import { asset } from './site.js'; // eslint-disable-line no-unused-vars
+import { asset } from './site.js';
 
 export const STREAMS = [
   {
@@ -65,7 +65,7 @@ export const STREAMS = [
 
 export const ACTIVITIES = [
   {
-    date: '15 November – 5 December 2026',
+    date: '15 November – 8 December 2026',
     slug: 'vanishing-ice-rising-voices',
     title: 'Vanishing Ice, Rising Voices',
     gallery: [], // add { src: asset('images/activities/…jpg'), caption: '…' }
@@ -121,7 +121,10 @@ export const ACTIVITIES = [
     place: 'Helsinki, Vienna and Salzburg',
     text: 'We supported athletes from Gilgit-Baltistan to run under the Save The Third Pole banner in international races.',
     body: ['Athletes carried the message of the melting mountains to European audiences at races in Helsinki (2025), Vienna (2026) and the Salzburg Trail Run (2026).'],
-    gallery: [],
+    image: asset('activity/salzburg_run.jpeg'),
+    gallery: [
+      { src: asset('activity/salzburg_run.jpeg'), caption: 'Salomon Geisberg Trail Running, Salzburg, 2026.' },
+    ],
   },
   {
     date: '2026',
@@ -130,7 +133,10 @@ export const ACTIVITIES = [
     type: 'Mountain sports',
     place: 'Skardu and Hunza, Gilgit-Baltistan',
     text: 'We supported local athletes at the Sarfaranga National Marathon in Skardu and at the Passu race in Hunza.',
-    gallery: [],
+    image: asset('activity/hunza_run.jpeg'),
+    gallery: [
+      { src: asset('activity/hunza_run.jpeg'), caption: 'The first Hunza Marathon Race.' },
+    ],
   },
   {
     slug: 'hunza-high-altitude-trail-run',
@@ -138,7 +144,11 @@ export const ACTIVITIES = [
     type: 'Mountain sports',
     place: 'Hunza, Gilgit-Baltistan',
     text: 'We organised Hunza’s first-ever high-altitude trail run, dedicated to glaciers and water.',
-    gallery: [],
+    image: asset('activity/murku.jpeg'),
+    gallery: [
+      { src: asset('activity/murku.jpeg'), caption: 'Participants at the Murku 10K in Hunza.' },
+      { src: asset('activity/murku_1.jpeg'), caption: 'The Murku 10K awards ceremony.' },
+    ],
   },
   {
     slug: 'hunza-premier-league-trophy',
@@ -154,7 +164,11 @@ export const ACTIVITIES = [
     type: 'Mountain conservation',
     place: 'Spantik Peak, Karakoram',
     text: 'We supported Zuhaib Miandad in his high-altitude clean-up campaign on Spantik Peak.',
-    gallery: [],
+    image: asset('activity/spantik_leila1.jpeg'),
+    gallery: [
+      { src: asset('activity/spantik_leila1.jpeg'), caption: 'Carrying materials on Spantik Peak.' },
+      { src: asset('activity/spantik_leila2.jpeg'), caption: 'Climbing with purpose on Spantik.' },
+    ],
   },
   {
     slug: 'glaciers-and-mountains-art-competition',
@@ -170,7 +184,13 @@ export const ACTIVITIES = [
     type: 'Talk',
     place: 'Afro-Asiatic Institute, Salzburg, Austria',
     text: 'We presented “Holy Mountains” on indigenous knowledge and climate change.',
-    gallery: [],
+    image: asset('activity/ind.jpeg'),
+    gallery: [
+      { src: asset('activity/ind.jpeg'), caption: 'Community work in a mountain valley.' },
+      { src: asset('activity/ind1.jpeg'), caption: 'Local knowledge shared in the Karakoram.' },
+      { src: asset('activity/ind_2.jpeg'), caption: 'Mountain livelihoods and traditions.' },
+      { src: asset('activity/ind_3.jpeg'), caption: 'Water practices in a high mountain valley.' },
+    ],
   },
 ];
 
