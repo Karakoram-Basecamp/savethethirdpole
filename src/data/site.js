@@ -60,29 +60,32 @@ export const HERO_SLIDES = [
     // PLACEHOLDER — replace with your own glacier photo, e.g. asset('images/hero/passu-glacier.jpg')
     src: asset('mountain.jpeg'),
     alt: 'Somewhere in the Hunza Valley',
-    credit: 'M. Ajmal K. Masood, CC BY-SA',
+    credit: 'karakorumbasecamp, CC BY-SA, via https://karakorumbasecamp.com/',
     creditHref: '',
     position: 'center 30%',
   },
   {
     // Picsum placeholder — replace with an organisation photo before launch.
-    src: asset('public/1000161877.jpg.jpeg'),
+    src: asset('1000161877.jpg.jpeg'),
     alt: 'Placeholder background photo',
-    credit: 'Placeholder photo · replace with an organisation photo',
+    credit: 'karakorumbasecamp, CC BY-SA, via https://karakorumbasecamp.com/',
+    creditHref: '',
     position: 'center 50%',
   },
   {
     // Picsum placeholder — replace with an organisation photo before launch.
-    src: asset('public/1000223373.jpg.jpeg'),
+    src: asset('1000223373.jpg.jpeg'),
     alt: 'Placeholder background photo',
-    credit: 'Placeholder photo · replace with an organisation photo',
+    credit: 'karakorumbasecamp, CC BY-SA, via https://karakorumbasecamp.com/',
+    creditHref: '',
     position: '58% center',
   },
   {
     // Picsum placeholder — replace with an organisation photo before launch.
-    src: asset('public/1000272628.jpg.jpeg'),
+    src: asset('1000272628.jpg.jpeg'),
     alt: 'Placeholder background photo',
-    credit: 'Placeholder photo · replace with an organisation photo',
+    credit: 'karakorumbasecamp, CC BY-SA, via https://karakorumbasecamp.com/',
+    creditHref: '',
     position: 'center 50%',
   },
 ];
