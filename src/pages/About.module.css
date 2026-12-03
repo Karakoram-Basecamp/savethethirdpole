@@ -337,6 +337,45 @@
   border-top: 1px solid var(--line);
 }
 
+.mediaGallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.mediaButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.mediaButton:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.mediaButton img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.videoButton img {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.mediaGallery .mediaButton img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
 .missionItem h3 {
   font-size: var(--fs-xl);
   color: var(--accent);
@@ -387,6 +426,80 @@
 .practice p {
   font-size: var(--fs-sm);
   color: var(--text-muted);
+}
+
+.videoHeading {
+  margin-top: var(--space-6);
+  font-size: var(--fs-lg);
+}
+
+.mountainVideos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-5);
+  max-width: 600px;
+  margin-top: var(--space-3);
+}
+
+.mountainVideos > div {
+  min-width: 0;
+}
+
+.playLabel {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: rgba(8, 18, 30, 0.8);
+  color: #fff;
+  font-size: var(--fs-sm);
+}
+
+.videoCaption {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.mediaViewer {
+  position: fixed;
+  width: min(96vw, 1440px);
+  height: min(96dvh, 1000px);
+  max-width: 96vw;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 56px 24px 24px;
+  border: 0;
+  background: rgba(8, 18, 30, 0.96);
+  color: #fff;
+}
+
+.mediaViewer::backdrop {
+  background: rgba(8, 18, 30, 0.72);
+}
+
+.mediaViewer > img,
+.mediaViewer > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mediaClose {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
 }
 
 .closing {

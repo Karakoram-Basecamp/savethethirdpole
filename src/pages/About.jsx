@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import Hero from '../components/Hero.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -150,12 +150,42 @@ export function AboutVision() {
 
 /* ── /about/mission ────────────────────────────────────────────────────── */
 export function AboutMission() {
+  const [activeMedia, setActiveMedia] = useState(null);
+  const viewerRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = viewerRef.current;
+    if (!dialog) return;
+    if (activeMedia && !dialog.open) dialog.showModal();
+    if (!activeMedia && dialog.open) dialog.close();
+  }, [activeMedia]);
+
   return (
     <AboutShell title="Our mission" subtitle="How we inspire, document, preserve and advocate for the Third Pole.">
       <SideSection id="mission-title" eyebrow="Mission" title="What we do" intro={MISSION_INTRO}>
         <ul className={styles.mission}>
           {MISSION.map((m, i) => (
             <Reveal as="li" key={m.verb} delay={i * 80} className={styles.missionItem}>
+              <div className={styles.mediaGallery} aria-label={`${m.verb} gallery`}>
+                {m.gallery.map((item, mediaIndex) => (
+                  <button
+                    key={item.src}
+                    type="button"
+                    className={styles.mediaButton}
+                    aria-label={item.type === 'video' ? `Play enlarged video: ${item.title}` : `Enlarge photo ${mediaIndex + 1} for ${m.verb}`}
+                    onClick={() => setActiveMedia({ ...item })}
+                  >
+                    {item.type === 'video' ? (
+                      <>
+                        <img src={item.poster} alt="" loading="lazy" />
+                        <span className={styles.playLabel}>Play video</span>
+                      </>
+                    ) : (
+                      <img src={item.src} alt="" loading="lazy" />
+                    )}
+                  </button>
+                ))}
+              </div>
               <h3>{m.verb}</h3>
               <p>{m.text}</p>
             </Reveal>
@@ -167,7 +197,18 @@ export function AboutMission() {
         <ul className={styles.practices}>
           {HOLY_MOUNTAINS.practices.map((p, i) => (
             <Reveal as="li" key={p.name} delay={i * 90} className={styles.practice}>
-              <PhotoPlaceholder alt={p.name} ratio="3 / 2" />
+              {p.image ? (
+                <button
+                  type="button"
+                  className={styles.mediaButton}
+                  aria-label={`Enlarge photo: ${p.name}`}
+                  onClick={() => setActiveMedia({ type: 'image', src: p.image, alt: p.imageAlt || p.name })}
+                >
+                  <PhotoPlaceholder src={p.image} alt="" ratio="3 / 2" />
+                </button>
+              ) : (
+                <PhotoPlaceholder alt={p.name} ratio="3 / 2" />
+              )}
               <h3>{p.name}</h3>
               <p>
                 {p.text}
@@ -177,6 +218,41 @@ export function AboutMission() {
           ))}
         </ul>
         <p className={styles.closing}>{HOLY_MOUNTAINS.closing}</p>
+        <h3 className={styles.videoHeading}>Videos from the mountains</h3>
+        <div className={styles.mountainVideos}>
+          {HOLY_MOUNTAINS.videos.map((video) => (
+            <div key={video.src}>
+              <button
+                type="button"
+                className={`${styles.mediaButton} ${styles.videoButton}`}
+                aria-label={`Play enlarged video: ${video.title}`}
+                onClick={() => setActiveMedia({ type: 'video', src: video.src, title: video.title })}
+              >
+                <img src={video.poster} alt="" loading="lazy" />
+                <span className={styles.playLabel}>Play video</span>
+              </button>
+              <p className={styles.videoCaption}>{video.title}</p>
+            </div>
+          ))}
+        </div>
+        <dialog
+          ref={viewerRef}
+          className={styles.mediaViewer}
+          aria-label={activeMedia?.title || activeMedia?.alt || 'Enlarged mountain photo'}
+          onClose={() => setActiveMedia(null)}
+          onClick={(event) => {
+            if (event.target === viewerRef.current) viewerRef.current.close();
+          }}
+        >
+          {activeMedia?.type === 'video' ? (
+            <video src={activeMedia.src} controls autoPlay playsInline />
+          ) : activeMedia ? (
+            <img src={activeMedia.src} alt={activeMedia.alt} />
+          ) : null}
+          <button type="button" className={styles.mediaClose} onClick={() => viewerRef.current.close()} aria-label="Close enlarged media">
+            <Icon name="close" size={20} />
+          </button>
+        </dialog>
       </SideSection>
     </AboutShell>
   );

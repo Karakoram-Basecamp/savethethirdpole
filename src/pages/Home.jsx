@@ -13,8 +13,11 @@ import { DECLINE, MOMENTUM, THIRD_POLE_FACTS, WHAT_TEXT, WHERE_DETAILS, WHO_WE_A
 import { ACTIVITIES } from '../data/activities.js';
 import styles from './Home.module.css';
 
-/** Activities marked `highlight: true` in src/data/activities.js (max 3). */
-const HIGHLIGHTS = ACTIVITIES.filter((a) => a.highlight).slice(0, 3);
+/** Show highlighted activities with photos first, up to 3 total. */
+const HIGHLIGHTS = ACTIVITIES
+  .filter((a) => a.highlight)
+  .sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image)))
+  .slice(0, 3);
 
 /**
  * Home page — short and visual.

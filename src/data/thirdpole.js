@@ -1,3 +1,5 @@
+import { asset } from './site.js';
+
 /**
  * ── HOME PAGE CONTENT ───────────────────────────────────────────────────────
  * Text for the Home page: what and where the Third Pole is, why it matters,
@@ -51,11 +53,20 @@ export const WHY_DIFFERENT =
 export const MISSION_INTRO =
   'Save The Third Pole raises awareness and calls for action to protect the glaciers, rivers, ecosystems and mountain communities of the Hindu Kush, Karakoram, Pamir and Himalaya. As a forum with indigenous roots in Gilgit-Baltistan, we:';
 
+/** Mission galleries accept image entries ({ type, src, alt }) and video entries ({ type, src, poster, title }). */
 export const MISSION = [
-  { verb: 'Inspire', text: 'We bring people together through mountain sports, conferences, workshops and social media, turning climbing, trekking and skiing into a voice for the mountains.' },
-  { verb: 'Document', text: 'We record change in glaciers, rivers, biodiversity and mountain livelihoods through fieldwork and partner data. We support interdisciplinary research across glaciology, hydrology, ecology, social science and indigenous knowledge, and are building an open data catalogue so communities, researchers and policymakers can find the evidence and use it.' },
-  { verb: 'Preserve', text: 'We preserve indigenous knowledge and sacred traditions—including glacier grafting, ritual irrigation and the protection of sacred junipers—which carry an ethic of respect, harmony and restraint.' },
-  { verb: 'Advocate', text: 'At international climate forums, we call for water security in the Indus and beyond, protection from glacial lake outburst floods and other disasters, and recognition of mountain communities as custodians of their environment.' },
+  { verb: 'Inspire', gallery: [
+    { type: 'image', src: asset('activity/hunza_run.jpeg'), alt: 'Runners at the Hunza Marathon beneath the Karakoram mountains' },
+  ], text: 'We bring people together through mountain sports, conferences, workshops and social media, turning climbing, trekking and skiing into a voice for the mountains.' },
+  { verb: 'Document', gallery: [
+    { type: 'image', src: asset('1000161877.jpg.jpeg'), alt: 'A glacier-filled valley in the Karakoram' },
+  ], text: 'We record change in glaciers, rivers, biodiversity and mountain livelihoods through fieldwork and partner data. We support interdisciplinary research across glaciology, hydrology, ecology, social science and indigenous knowledge, and are building an open data catalogue so communities, researchers and policymakers can find the evidence and use it.' },
+  { verb: 'Preserve', gallery: [
+    { type: 'image', src: asset('activity/photo_5803327594265514292_y.jpg'), alt: 'Prayer flags above a mountain river valley' },
+  ], text: 'We preserve indigenous knowledge and sacred traditions—including glacier grafting, ritual irrigation and the protection of sacred junipers—which carry an ethic of respect, harmony and restraint.' },
+  { verb: 'Advocate', gallery: [
+    { type: 'image', src: asset('activity/salzburg_run.jpeg'), alt: 'A Save The Third Pole runner representing the mountains at an international race' },
+  ], text: 'At international climate forums, we call for water security in the Indus and beyond, protection from glacial lake outburst floods and other disasters, and recognition of mountain communities as custodians of their environment.' },
 ];
 
 /** "Save the Holy Mountains" section (from the internal brief). */
@@ -64,8 +75,12 @@ export const HOLY_MOUNTAINS = {
   intro: 'In the Hindu Kush, Karakoram and Himalaya, mountains are sacred. Ancient customs carry an ethic of respect, harmony and restraint that the climate crisis needs.',
   practices: [
     { name: 'Glacier grafting', text: 'Merging black and white glaciers to grow new ice.', cite: [10] },
-    { name: 'Ritual irrigation', text: 'Rajaki and Il Khudai ceremonies honour shared water.' },
+    { name: 'Ritual irrigation', image: asset('activity/ind_3.jpeg'), imageAlt: 'A ritual offering poured into a mountain stream', text: 'Rajaki and Il Khudai ceremonies honour shared water.' },
     { name: 'Sacred junipers', text: 'Trees protected as part of a climate-aware way of life.' },
+  ],
+  videos: [
+    { title: 'Prayer flags in the mountain wind', src: asset('activity/document_5803327593805520995.mp4'), poster: asset('activity/photo_5803327594265514293_y.jpg') },
+    { title: 'A trail beside a sacred mountain cairn', src: asset('activity/document_5803327593805520996.mp4'), poster: asset('activity/photo_5803327594265514294_w.jpg') },
   ],
   closing: 'Mass tourism and modernisation threaten this knowledge. We work to revive it and bring it into today’s policies.',
 };

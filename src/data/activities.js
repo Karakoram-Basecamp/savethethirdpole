@@ -125,6 +125,7 @@ export const ACTIVITIES = [
     gallery: [
       { src: asset('activity/salzburg_run.jpeg'), caption: 'Salomon Geisberg Trail Running, Salzburg, 2026.' },
     ],
+    highlight: true,
   },
   {
     date: '2026',
@@ -137,6 +138,7 @@ export const ACTIVITIES = [
     gallery: [
       { src: asset('activity/hunza_run.jpeg'), caption: 'The first Hunza Marathon Race.' },
     ],
+    highlight: true,
   },
   {
     slug: 'hunza-high-altitude-trail-run',
@@ -149,6 +151,7 @@ export const ACTIVITIES = [
       { src: asset('activity/murku.jpeg'), caption: 'Participants at the Murku 10K in Hunza.' },
       { src: asset('activity/murku_1.jpeg'), caption: 'The Murku 10K awards ceremony.' },
     ],
+    highlight: true,
   },
   {
     slug: 'hunza-premier-league-trophy',
