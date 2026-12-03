@@ -228,7 +228,7 @@ export const TEAM = [
  */
 export const TEAM_GROUPS = [
   { id: 'founders', title: 'Founders', intro: 'The people who started Save The Third Pole.' },
-  { id: 'leadership', title: 'Leadership team', intro: 'Running our technology, science and day-to-day work.' },
+  { id: 'leadership', title: 'Leadership team', intro: 'Running our technology,and scientific work.' },
   { id: 'volunteers', title: 'Volunteers', intro: 'Roles open now. Most can be done part-time and remotely.' },
 ];
 

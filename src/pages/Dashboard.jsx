@@ -5,7 +5,7 @@ import EmbedFrame from '../components/EmbedFrame.jsx';
 import ThirdPoleMap from '../components/ThirdPoleMap.jsx';
 import { AspectRose, ElevationChart, GLACIERS, GlacierMap } from '../components/GlacierMap.jsx';
 import Icon from '../components/Icon.jsx';
-import { img, MEDIA } from '../data/site.js';
+import { MEDIA, PAGE_HERO_SLIDES } from '../data/site.js';
 import styles from './Dashboard.module.css';
 
 /** Randolph Glacier Inventory references (NSIDC recommended citation). */
@@ -29,7 +29,7 @@ export default function Dashboard() {
     <>
       <Hero
         size="page"
-        image={img(1044, 2000, 1200)}
+        images={PAGE_HERO_SLIDES.dashboard}
         eyebrow="Glacier dashboard"
         title="The great glaciers of the Karakoram"
         subtitle="Maps and figures for the ten largest glaciers at the heart of the Third Pole, from our Glacier Atlas."

@@ -7,7 +7,7 @@ import MapEmbed from '../components/MapEmbed.jsx';
 import FaqAccordion from '../components/FaqAccordion.jsx';
 import SocialLinks from '../components/SocialLinks.jsx';
 import Icon from '../components/Icon.jsx';
-import { img, ORG } from '../data/site.js';
+import { ORG, PAGE_HERO_SLIDES } from '../data/site.js';
 import { FAQS } from '../data/content.js';
 import styles from './Contact.module.css';
 
@@ -41,7 +41,7 @@ export default function Contact() {
     <>
       <Hero
         size="page"
-        image={img(1016, 2000, 1200)}
+        images={PAGE_HERO_SLIDES.contact}
         eyebrow="Contact"
         title="Let’s protect the Third Pole together"
         subtitle="Volunteer, partner with us, ask a question or support the work. We reply within three working days."

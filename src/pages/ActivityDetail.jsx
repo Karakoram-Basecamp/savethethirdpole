@@ -5,7 +5,7 @@ import SideSection from '../components/SideSection.jsx';
 import PhotoPlaceholder from '../components/PhotoPlaceholder.jsx';
 import Gallery from '../components/Gallery.jsx';
 import Icon from '../components/Icon.jsx';
-import { img } from '../data/site.js';
+import { PAGE_HERO_SLIDES } from '../data/site.js';
 import { ACTIVITIES, findActivity } from '../data/activities.js';
 import styles from './ActivityDetail.module.css';
 
@@ -23,10 +23,19 @@ export default function ActivityDetail() {
   const prev = ACTIVITIES[i - 1];
   const next = ACTIVITIES[i + 1];
   const isExternal = activity.link?.startsWith('http');
+  const activitySlides = activity.gallery?.filter((photo) => photo.src).map((photo) => ({
+    src: photo.src,
+    alt: photo.caption || activity.title,
+  }));
+  const heroSlides = activitySlides?.length
+    ? activitySlides
+    : activity.image
+      ? [{ src: activity.image, alt: activity.title }]
+      : PAGE_HERO_SLIDES.activities;
 
   return (
     <>
-      <Hero size="page" image={activity.image || img(1043, 2000, 1200)} eyebrow={`${activity.type}${activity.date ? ` · ${activity.date}` : ''}`} title={activity.title} subtitle={activity.text} />
+      <Hero size="page" images={heroSlides} eyebrow={`${activity.type}${activity.date ? ` · ${activity.date}` : ''}`} title={activity.title} subtitle={activity.text} />
 
       <nav className={styles.crumbs} aria-label="Breadcrumb">
         <div className="container">

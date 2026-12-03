@@ -93,6 +93,45 @@ export const HERO_SLIDES = [
 /** First slide, kept for code that expects a single hero photo. */
 export const HERO_PHOTO = HERO_SLIDES[0];
 
+/** Page-specific background slides for the shared inner-page hero. */
+export const PAGE_HERO_SLIDES = {
+  about: [
+    { src: asset('1000223373.jpg.jpeg'), alt: 'Wide view across the Karakoram mountains', position: 'center 55%' },
+    { src: asset('activity/photo_5803422714906218832_x.jpg'), alt: 'Community members gathered in a mountain valley', position: 'center 40%' },
+    { src: asset('1000161877.jpg.jpeg'), alt: 'Snow-covered peaks above a high mountain valley', position: 'center 55%' },
+  ],
+  activities: [
+    { src: asset('activity/hunza_run.jpeg'), alt: 'Runners at the Hunza Marathon beneath the Karakoram mountains', position: 'center 65%' },
+    { src: asset('activity/helsinki.jpg'), alt: 'A Save The Third Pole runner at an international race', position: 'center 45%' },
+    { src: asset('activity/murku.jpeg'), alt: 'Runners gathered at the Murku 10K in Hunza', position: 'center 60%' },
+  ],
+  contact: [
+    { src: asset('1000272628.jpg.jpeg'), alt: 'A glacier valley in the Karakoram', position: 'center 45%' },
+    { src: asset('activity/ind_3.jpeg'), alt: 'A ritual offering poured into a mountain stream', position: 'center 45%' },
+    { src: asset('1000161877.jpg.jpeg'), alt: 'Snow-covered mountains above a high mountain valley', position: 'center 55%' },
+  ],
+  dashboard: [
+    { src: asset('1000272628.jpg.jpeg'), alt: 'A glacier valley in the Karakoram', position: 'center 45%' },
+    { src: asset('activity/5-Glacier-has-started-grow-.jpg'), alt: 'A small glacier forming among high mountain rocks', position: 'center 50%' },
+    { src: asset('1000161877.jpg.jpeg'), alt: 'Snow-covered peaks and glacier ice', position: 'center 55%' },
+  ],
+  competition: [
+    { src: asset('1000161877.jpg.jpeg'), alt: 'Snow-covered mountains and flowering alpine branches', position: 'center 55%' },
+    { src: asset('1000272628.jpg.jpeg'), alt: 'A glacier valley in the Karakoram', position: 'center 45%' },
+    { src: asset('activity/photo_5803422714906218833_x.jpg'), alt: 'Community members working beside a mountain stream', position: 'center 45%' },
+  ],
+  vision: [
+    { src: asset('1000223373.jpg.jpeg'), alt: 'Wide view across the Karakoram mountains', position: 'center 55%' },
+    { src: asset('1000161877.jpg.jpeg'), alt: 'Snow-covered peaks above a high mountain valley', position: 'center 55%' },
+    { src: asset('mountain.jpeg'), alt: 'A snow-covered mountain above a valley', position: 'center 50%' },
+  ],
+  notFound: [
+    { src: asset('1000223373.jpg.jpeg'), alt: 'Mountain ranges across the Karakoram', position: 'center 55%' },
+    { src: asset('mountain.jpeg'), alt: 'A trail through high mountains', position: 'center 50%' },
+    { src: asset('1000272628.jpg.jpeg'), alt: 'A glacier valley in the Karakoram', position: 'center 45%' },
+  ],
+};
+
 /**
  * ── MEDIA LINKS ─────────────────────────────────────────────────────────────
  * Change the links here; the Dashboard and the home-page slider update.
@@ -138,7 +177,7 @@ export const ORG = {
   legalName: 'SAVE THE THIRD POLE – Verein zum Schutz des Dritten Pols',
   tagline: 'Protecting the glaciers of the Hindu Kush–Karakoram–Himalaya',
   // TODO: replace with the association's real contact details before launch.
-  email: 'savethirdpole@gmail.com',
+  email: 'info@savethethirdpole.org',
   city: 'Salzburg, Austria',
   fieldBase: 'The Third Pole',
   founded: 2026,

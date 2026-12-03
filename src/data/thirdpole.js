@@ -65,7 +65,7 @@ export const MISSION = [
     { type: 'image', src: asset('activity/photo_5803327594265514292_y.jpg'), alt: 'Prayer flags above a mountain river valley' },
   ], text: 'We preserve indigenous knowledge and sacred traditions—including glacier grafting, ritual irrigation and the protection of sacred junipers—which carry an ethic of respect, harmony and restraint.' },
   { verb: 'Advocate', gallery: [
-    { type: 'image', src: asset('activity/salzburg_run.jpeg'), alt: 'A Save The Third Pole runner representing the mountains at an international race' },
+    { type: 'image', src: asset('activity/helsinki.jpg'), alt: 'A Save The Third Pole runner representing the mountains at an international race' },
   ], text: 'At international climate forums, we call for water security in the Indus and beyond, protection from glacial lake outburst floods and other disasters, and recognition of mountain communities as custodians of their environment.' },
 ];
 
@@ -74,7 +74,7 @@ export const HOLY_MOUNTAINS = {
   title: 'Save the Holy Mountains',
   intro: 'In the Hindu Kush, Karakoram and Himalaya, mountains are sacred. Ancient customs carry an ethic of respect, harmony and restraint that the climate crisis needs.',
   practices: [
-    { name: 'Glacier grafting', text: 'Merging black and white glaciers to grow new ice.', cite: [10] },
+    { name: 'Glacier grafting', image: asset('activity/5-Glacier-has-started-grow-.jpg'), imageAlt: 'A glacier being grafted', text: 'Merging black and white glaciers to grow new ice.', cite: [10] },
     { name: 'Ritual irrigation', image: asset('activity/ind_3.jpeg'), imageAlt: 'A ritual offering poured into a mountain stream', text: 'Rajaki and Il Khudai ceremonies honour shared water.' },
     { name: 'Sacred junipers', text: 'Trees protected as part of a climate-aware way of life.' },
   ],

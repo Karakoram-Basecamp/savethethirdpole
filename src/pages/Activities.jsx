@@ -5,7 +5,7 @@ import SideSection from '../components/SideSection.jsx';
 import InstagramEmbed from '../components/InstagramEmbed.jsx';
 import Icon from '../components/Icon.jsx';
 import PhotoPlaceholder from '../components/PhotoPlaceholder.jsx';
-import { img } from '../data/site.js';
+import { PAGE_HERO_SLIDES } from '../data/site.js';
 import { ACTIVITIES, INSTAGRAM, STREAMS } from '../data/activities.js';
 import styles from './Activities.module.css';
 
@@ -35,9 +35,11 @@ function ActivityLink({ to, label = 'Read more' }) {
 export default function Activities() {
   return (
     <>
+
+    {/* Tab bar for the Activities pages */}
       <Hero
         size="page"
-        image={img(1043, 2000, 1200)}
+        images={PAGE_HERO_SLIDES.activities}
         eyebrow="Activities"
         title="From the mountains to the forums"
         subtitle="How we turn love for the mountains into action."

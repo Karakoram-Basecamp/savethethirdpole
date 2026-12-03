@@ -8,7 +8,7 @@ import Cite from '../components/Cite.jsx';
 import Icon from '../components/Icon.jsx';
 import MemberCard from '../components/MemberCard.jsx';
 import MemberDialog from '../components/MemberDialog.jsx';
-import { img, ORG } from '../data/site.js';
+import { ORG, PAGE_HERO_SLIDES } from '../data/site.js';
 import { OPEN_ROLES, TEAM, TEAM_GROUPS } from '../data/content.js';
 import { HOLY_MOUNTAINS, MISSION, MISSION_INTRO, VISION, WHY_DIFFERENT } from '../data/thirdpole.js';
 import styles from './About.module.css';
@@ -47,7 +47,9 @@ const TABS = [
 function AboutShell({ title, subtitle, children }) {
   return (
     <>
-      <Hero size="page" image={img(1043, 2000, 1200)} eyebrow="About us" title={title} subtitle={subtitle} />
+    {/* Tab bar for the About pages */}
+    
+      <Hero size="page" images={PAGE_HERO_SLIDES.about} eyebrow="About us" title={title} subtitle={subtitle} />
       <nav className={styles.tabs} aria-label="About us">
         <div className="container">
           <ul>

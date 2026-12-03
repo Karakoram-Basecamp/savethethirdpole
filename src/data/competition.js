@@ -177,7 +177,7 @@ export const COMPETITION = {
   /** Competition README on GitHub (public/competition/README.md), linked from the gallery. */
   readmeUrl: 'https://github.com/Karakoram-Basecamp/savethethirdpole/blob/main/public/competition/README.md',
 
-  contactEmail: 'savethirdpole@gmail.com',
+  contactEmail: 'info@savethethirdpole.org',
 
   /** Pop-up shown on the home page. */
   popup: {
@@ -252,7 +252,7 @@ export const MATERIALS = [
     // The Glacier Atlas map itself is shown only on the Dashboard page.
     type: 'link',
     title: 'Glacier Atlas: explore the glaciers before you create',
-    url: 'https://karakoram-basecamp.github.io/savethethirdpole/dashboard',
+    url: 'https://savethethirdpole/dashboard',
     caption: 'Our glacier dashboard with the interactive 3D map of the largest glaciers of the Karakoram.',
   },
   // To embed a PDF: save it as public/competition/rules.pdf, then remove the // below.

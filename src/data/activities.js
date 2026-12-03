@@ -121,9 +121,10 @@ export const ACTIVITIES = [
     place: 'Helsinki, Vienna and Salzburg',
     text: 'We supported athletes from Gilgit-Baltistan to run under the Save The Third Pole banner in international races.',
     body: ['Athletes carried the message of the melting mountains to European audiences at races in Helsinki (2025), Vienna (2026) and the Salzburg Trail Run (2026).'],
-    image: asset('activity/salzburg_run.jpeg'),
+    image: asset('activity/helsinki.jpg'),
     gallery: [
       { src: asset('activity/salzburg_run.jpeg'), caption: 'Salomon Geisberg Trail Running, Salzburg, 2026.' },
+      { src: asset('activity/helsinki.jpg'), caption: 'Helsinki City Marathon, 2025.' },
     ],
     highlight: true,
   },

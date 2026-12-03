@@ -5,7 +5,7 @@ import Reveal from '../components/Reveal.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import ParallaxBand from '../components/ParallaxBand.jsx';
 import Icon from '../components/Icon.jsx';
-import { img, ORG } from '../data/site.js';
+import { img, ORG, PAGE_HERO_SLIDES } from '../data/site.js';
 import { OPEN_ROLES, TEAM, VALUES, VISION_GOALS } from '../data/content.js';
 import MemberCard from '../components/MemberCard.jsx';
 import MemberDialog from '../components/MemberDialog.jsx';
@@ -24,7 +24,7 @@ export default function Vision() {
     <>
       <Hero
         size="page"
-        image={img(1043, 2000, 1200)}
+        images={PAGE_HERO_SLIDES.vision}
         eyebrow="Vision"
         title="Mountains that keep their ice, and valleys ready for change"
         subtitle="Our plan to 2030: better evidence, stronger schools, safer villages and a seat at the table for the people who live beside the glaciers."

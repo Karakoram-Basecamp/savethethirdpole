@@ -8,7 +8,7 @@ import SubmissionForm from '../components/SubmissionForm.jsx';
 import EntryDialog from '../components/EntryDialog.jsx';
 import EmbedFrame from '../components/EmbedFrame.jsx';
 import Icon from '../components/Icon.jsx';
-import { img } from '../data/site.js';
+import { PAGE_HERO_SLIDES } from '../data/site.js';
 import { COMPETITION, ENTRIES, MATERIALS } from '../data/competition.js';
 import styles from './Competition.module.css';
 
@@ -177,7 +177,7 @@ export default function Competition() {
     <>
       <Hero
         size="page"
-        image={img(1036, 2000, 1200)}
+        images={PAGE_HERO_SLIDES.competition}
         eyebrow={`${COMPETITION.subtitle} · International Mountain Day`}
         title={COMPETITION.title}
         subtitle={COMPETITION.tagline}
