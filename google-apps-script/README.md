@@ -52,3 +52,8 @@ Prefer to review before anything goes public? Set `AUTO_PUBLISH = false` in
 
 Uploaded files are set to "anyone with the link can view" so the gallery can
 display them. They are not listed or searchable; emails are never shown.
+
+Video links are saved unchanged and passed to the website gallery. YouTube,
+Vimeo and Google Drive links can play as embedded videos when viewing and
+embedding are enabled for the link. Multiple uploaded photos are kept together
+as one entry; open the entry in the gallery to browse its photos.

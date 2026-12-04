@@ -32,6 +32,7 @@ export default function EntryDialog({ entry, categoryLabel, onClose }) {
   const close = () => ref.current?.close();
   const pictures = entry.images?.length ? entry.images : entry.image ? [entry.image] : [];
   const shown = pictures[Math.min(current, pictures.length - 1)];
+  const embedded = entry.embed && import.meta.env.VITE_STATIC_PREVIEW !== 'true';
 
   return (
     <dialog ref={ref} className={styles.dialog} onClick={(e) => e.target === ref.current && close()} aria-labelledby="entry-dialog-title">
@@ -39,13 +40,15 @@ export default function EntryDialog({ entry, categoryLabel, onClose }) {
         <button type="button" className={styles.close} onClick={close} aria-label="Close entry">
           <Icon name="close" size={20} />
         </button>
-        {entry.embed && import.meta.env.VITE_STATIC_PREVIEW !== 'true' ? (
+        {embedded && (
           <div className={styles.player}>
             <iframe src={entry.embed} title={entry.title} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
           </div>
-        ) : entry.video ? (
+        )}
+        {entry.video && (
           <video className={styles.image} src={entry.video} controls playsInline />
-        ) : shown && (
+        )}
+        {shown && (!embedded || entry.images?.length > 0) && (
           <img
             key={shown}
             className={styles.image}

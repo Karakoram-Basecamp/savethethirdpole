@@ -3,9 +3,10 @@
  * ---------------------------------------------------------------------------
  * 1. Receives entries from the website form (POST), saves each uploaded file
  *    into a Google Drive folder (one subfolder per category) and logs every
- *    entry as a row in the Google Sheet this script is attached to.
+ *    entry as a row in the Google Sheet this script is attached to. Submitted
+ *    links (including YouTube and Vimeo) are kept unchanged for the website.
  * 2. Serves the public entries list (GET ?action=entries) that the website's
- *    gallery reads, so new entries appear on the site straight away.
+ *    gallery reads, including every uploaded file ID/type for photo stories.
  *
  * Moderation: change an entry's Status in the Sheet to
  *   Hidden / Rejected          → removed from the website

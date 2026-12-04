@@ -122,7 +122,7 @@ export const COMPETITION = {
       text: 'Individually or in a team of up to five: films, skits, animation, poetry, song, music, dance, models, crafts or installations.',
       forms: 'Short documentaries, awareness videos, films, animations, interviews, skits, poetry, songs, spoken word, traditional music and dance, models, crafts and installations.',
       requirements: [
-        'Videos and performances: three minutes maximum, as an unlisted YouTube or Google Drive link with viewing access',
+        'Videos and performances: three minutes maximum, shared as an unlisted YouTube link or a Vimeo or Google Drive link with viewing and embedding access',
         'Models, crafts or installations: three to five photographs or a short video',
         'A title and a 100–200 word description; credit third-party music, footage and materials',
       ],
