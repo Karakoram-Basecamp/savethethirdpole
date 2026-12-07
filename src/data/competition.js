@@ -34,8 +34,8 @@ export const COMPETITION = {
   /** Key dates (Salzburg time). */
   launchDate: '2026-11-15',
   /** Entries close at this moment. The guide says "Submission deadline: 5 December 2026". */
-  deadline: '2026-12-08T23:59:00+01:00',
-  evaluation: '8–14 December 2026',
+  deadline: '2026-12-11T23:59:00+01:00',
+  evaluation: '11–14 December 2026',
   /** International Mountain Day: winners announced. */
   eventDate: '2026-12-15',
 

@@ -65,7 +65,7 @@ export const STREAMS = [
 
 export const ACTIVITIES = [
   {
-    date: '15 November – 8 December 2026',
+    date: '15 November – 11 December 2026',
     slug: 'vanishing-ice-rising-voices',
     title: 'Vanishing Ice, Rising Voices',
     gallery: [], // add { src: asset('images/activities/…jpg'), caption: '…' }
