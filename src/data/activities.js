@@ -74,7 +74,7 @@ export const ACTIVITIES = [
     text: 'The international creative competition has closed. Explore selected art, photography and video entries in the online exhibition.',
     link: '/competition',
     linkLabel: 'View the exhibition',
-    image: '', // e.g. asset('images/activities/competition.jpg')
+    image: asset('public/competition.jpg'), // e.g. asset('images/activities/competition.jpg')
     highlight: true,
   },
   {
