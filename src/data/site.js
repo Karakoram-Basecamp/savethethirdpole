@@ -193,7 +193,7 @@ export const NAV_LINKS = [
   { label: 'About us', to: '/about', submenu: 'about' }, // dropdown: vision, mission, team (see data/navigation.js)
   { label: 'Activities', to: '/activities', submenu: 'activities' }, // dropdown: one entry per activity
   { label: 'Dashboard', to: '/dashboard' },
-  { label: 'Competition', to: '/competition', badge: 'New' }, // remove `badge` when the competition ends
+  { label: 'Competition', to: '/competition' },
   // Our news platform (replaces the former Blog); opens in a new tab
   { label: 'KarakoramBaseCamp', href: 'https://karakorumbasecamp.com/', external: true },
   { label: 'Contact', to: '/contact' },

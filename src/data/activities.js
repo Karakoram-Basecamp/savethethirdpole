@@ -71,22 +71,22 @@ export const ACTIVITIES = [
     gallery: [], // add { src: asset('images/activities/…jpg'), caption: '…' }
     type: 'Competition',
     place: 'Online, open worldwide',
-    text: 'Art, photography and video about the Third Pole. First prize PKR 20,000 in each category.',
+    text: 'The international creative competition has closed. Explore selected art, photography and video entries in the online exhibition.',
     link: '/competition',
-    linkLabel: 'Enter or see the entries',
+    linkLabel: 'View the exhibition',
     image: '', // e.g. asset('images/activities/competition.jpg')
     highlight: true,
   },
   {
-    date: '11 December 2026',
+    date: '15 December 2026',
     slug: 'international-mountain-day',
     title: 'International Mountain Day',
     gallery: [], // add { src: asset('images/activities/…jpg'), caption: '…' }
     type: 'Event',
     place: 'Online',
-    text: 'Winners announced, with an online exhibition of selected entries.',
+    text: 'Winners will be announced, with selected entries featured in the online exhibition.',
     link: '/competition',
-    linkLabel: 'About the competition',
+    linkLabel: 'View the exhibition',
     image: '',
   },
   {

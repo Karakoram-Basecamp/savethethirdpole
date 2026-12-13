@@ -173,6 +173,172 @@ export default function Competition() {
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   const topPrize = COMPETITION.prizes.find((prize) => prize.amount);
 
+  if (COMPETITION.exhibitionOnly) {
+    return (
+      <>
+        <Hero
+          size="page"
+          images={PAGE_HERO_SLIDES.competition}
+          eyebrow="Competition exhibition"
+          title={COMPETITION.title}
+          subtitle={COMPETITION.subtitle}
+        >
+          <button type="button" className="btn btn--primary" onClick={() => scrollTo('entries')}>
+            View the exhibition <Icon name="arrow-right" size={16} />
+          </button>
+        </Hero>
+
+        <section className={`section section--tight ${styles.archiveSection}`}>
+          <div className="container">
+            <details className={styles.archiveDetails}>
+              <summary>
+                View archived competition details <Icon name="chevron" size={16} />
+              </summary>
+              <div className={styles.archiveContent}>
+                <h2>{COMPETITION.subtitle}</h2>
+                <p>{COMPETITION.intro}</p>
+
+                <dl className={styles.archiveDates}>
+                  <div>
+                    <dt>Launched</dt>
+                    <dd>{longDate(COMPETITION.launchDate)}</dd>
+                  </div>
+                  <div>
+                    <dt>Submission deadline</dt>
+                    <dd>{longDate(COMPETITION.deadline)}, 00:00 Salzburg time</dd>
+                  </div>
+                  <div>
+                    <dt>Evaluation</dt>
+                    <dd>{COMPETITION.evaluation}</dd>
+                  </div>
+                  <div>
+                    <dt>Winners announced</dt>
+                    <dd>{longDate(COMPETITION.eventDate)}</dd>
+                  </div>
+                </dl>
+
+                <h3>Theme ideas</h3>
+                <ul>
+                  {COMPETITION.themeIdeas.map((idea) => <li key={idea}>{idea}</li>)}
+                </ul>
+
+                <h3>Categories</h3>
+                <div className={styles.archiveCategories}>
+                  {COMPETITION.categories.map((category) => (
+                    <article key={category.id}>
+                      <h4>{category.label}</h4>
+                      <p>{category.text}</p>
+                      <ul>
+                        {category.requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+
+                <h3>Judging and prizes</h3>
+                <ul>
+                  {COMPETITION.judging.map((item) => (
+                    <li key={item.criterion}>{item.criterion}: {item.marks} marks</li>
+                  ))}
+                  {COMPETITION.prizes.map((prize) => (
+                    <li key={prize.place}>
+                      {prize.place}{prize.amount ? ` — ${prize.amount}` : ''}: {prize.text}
+                    </li>
+                  ))}
+                </ul>
+
+                <h3>Rules</h3>
+                <ul>
+                  {COMPETITION.rules.map((rule) => <li key={rule}>{rule}</li>)}
+                </ul>
+
+                {COMPETITION.guideUrl && (
+                  <a className="btn btn--glass" href={COMPETITION.guideUrl} target="_blank" rel="noopener noreferrer">
+                    <Icon name="file" size={16} /> Read the participant guide
+                  </a>
+                )}
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="entries" className="section" aria-labelledby="entries-title">
+          <div className="container">
+            <div className={styles.galleryHead}>
+              <SectionHeader
+                id="entries-title"
+                eyebrow="Exhibition"
+                title={`Entries${allEntries.length ? ` (${allEntries.length})` : ''}`}
+                intro="Explore the creative entries shared by participants for the Vanishing Ice, Rising Voices exhibition."
+              />
+              <Reveal className={styles.filters} role="group" aria-label="Filter entries by category">
+                {[{ id: 'all', label: 'All' }, ...COMPETITION.categories].map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={`${styles.chip} ${filter === c.id ? styles.chipActive : ''}`}
+                    aria-pressed={filter === c.id}
+                    onClick={() => setFilter(c.id)}
+                  >
+                    {c.short || c.label}
+                  </button>
+                ))}
+              </Reveal>
+            </div>
+
+            {live.status === 'loading' && <p className={styles.feedNote}>Loading the exhibition…</p>}
+            {live.status === 'error' && <p className={styles.feedNote}>The latest entries couldn’t be loaded just now. Showing saved entries.</p>}
+
+            {shown.length ? (
+              <div className={styles.gallery}>
+                {visible.map((e, i) => (
+                  <Reveal key={`${filter}-${e.id}`} delay={(i % 3) * 110}>
+                    <button type="button" className={`glass ${styles.entry}`} onClick={() => setOpen(e)} aria-haspopup="dialog">
+                      <div className={styles.entryMedia}>
+                        <EntryMedia entry={e} />
+                        {e.award && (
+                          <span className={styles.award}>
+                            <Icon name="trophy" size={13} /> {e.award}
+                          </span>
+                        )}
+                      </div>
+                      <div className={styles.entryBody}>
+                        <span className={styles.entryCat}>{shortLabel(e.category)}</span>
+                        <h3>{e.title}</h3>
+                        <p>
+                          {e.author}
+                          {e.location && ` · ${e.location}`}
+                        </p>
+                      </div>
+                    </button>
+                  </Reveal>
+                ))}
+              </div>
+            ) : (
+              <p className={`glass ${styles.empty}`}>No exhibition entries are available yet.</p>
+            )}
+
+            {shown.length > FEATURED && (
+              <div className={styles.moreRow}>
+                <button
+                  type="button"
+                  className="btn btn--glass"
+                  onClick={() => setShowAll((v) => !v)}
+                  aria-expanded={showAll}
+                >
+                  {showAll ? 'Show a selection' : `See all ${shown.length} entries`}
+                  <Icon name={showAll ? 'arrow-up' : 'arrow-right'} size={16} />
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <EntryDialog entry={open} categoryLabel={open ? categoryLabel(open.category) : ''} onClose={closeEntry} />
+      </>
+    );
+  }
+
   return (
     <>
       <Hero

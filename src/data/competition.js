@@ -12,7 +12,9 @@ import { asset, img } from './site.js';
 
 export const COMPETITION = {
   /** Turn the whole competition (pop-up, nav tab, form) on or off. */
-  active: true,
+  active: false,
+  /** Archived mode: keep the entries exhibition, hide calls to enter and competition details. */
+  exhibitionOnly: true,
 
   /** Change this for a new edition, so returning visitors see the pop-up again. */
   edition: 'mountain-day-2026',
@@ -33,8 +35,8 @@ export const COMPETITION = {
 
   /** Key dates (Salzburg time). */
   launchDate: '2026-11-15',
-  /** Entries close at this moment. The guide says "Submission deadline: 5 December 2026". */
-  deadline: '2026-12-11T23:59:00+01:00',
+  /** Entries close at midnight at the end of 13 December 2026 (Salzburg time). */
+  deadline: '2026-12-13T00:00:00+01:00',
   evaluation: '11–14 December 2026',
   /** International Mountain Day: winners announced. */
   eventDate: '2026-12-15',
@@ -210,33 +212,28 @@ export const COMPETITION = {
  * badge, set Status to "Winner", "Runner-up" or "Featured".
  *
  * The list below is for extra entries you add by hand, stored in GitHub
- * (e.g. entries sent by email):
- *   1. Save the file in public/competition/entries/ (e.g. amina-batura.jpg)
- *   2. Add a block below. `category` must match an id above.
- *   3. Commit and push.
+ * (e.g. entries sent by email). These entries appear in the competition
+ * exhibition and rotate on the Activities page:
+ *   1. Save the approved entry image(s) in public/competition/entries/.
+ *   2. Copy the example block below and fill in the entrant's details.
+ *   3. Set `image` to asset('competition/entries/your-file.jpg') and make
+ *      `category` one of: 'art', 'photo' or 'video'.
+ *   4. Commit and push. The site updates automatically after deployment.
  *
- * The two entries below are EXAMPLES — delete them before launch.
+ * Add real entries only after confirming permission to exhibit them.
  */
 export const ENTRIES = [
   // {
-  //   id: 'example-photo',
-  //   title: 'Morning light on the ice (example)',
-  //   author: 'Example entrant',
+  //   id: 'unique-entry-id',
+  //   title: 'Entry title',
+  //   author: 'Creator name (or approved display name)',
   //   location: 'Hunza, Pakistan',
   //   category: 'photo',
-  //   image: img(1018, 1200, 800), // e.g. asset('competition/entries/amina-batura.jpg')
-  //   // images: [asset('competition/entries/a.jpg'), asset('competition/entries/b.jpg')], // photo story
-  //   description: 'Example entry showing how a photo appears in the gallery. Replace with a real submission.',
-  //   award: 'Featured',
-  // },
-  // {
-  //   id: 'example-art',
-  //   title: 'The glacier my grandmother remembers (example)',
-  //   author: 'Example entrant',
-  //   location: 'Skardu, Pakistan',
-  //   category: 'art',
-  //   image: img(1043, 1200, 800),
-  //   description: 'Example art entry. Replace with a real submission.',
+  //   image: asset('competition/entries/your-file.jpg'),
+  //   // For a photo story, use images: [asset('competition/entries/one.jpg'), ...]
+  //   description: 'A short description shared with permission from the creator.',
+  //   // link: 'https://…', // optional video or related link
+  //   // award: 'Featured', // optional gallery badge
   // },
 ];
 

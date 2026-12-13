@@ -58,6 +58,117 @@
   transform: none;
 }
 
+.archiveSection {
+  padding-top: var(--space-4);
+}
+
+.archiveDetails {
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+}
+
+.archiveDetails summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.archiveDetails summary::-webkit-details-marker {
+  display: none;
+}
+
+.archiveDetails[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.archiveDetails summary svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.archiveDetails[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.archiveContent {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.archiveContent h2 {
+  font-size: var(--fs-xl);
+}
+
+.archiveContent h3 {
+  margin-top: var(--space-2);
+  font-size: var(--fs-lg);
+}
+
+.archiveContent h4 {
+  font-size: var(--fs-base);
+}
+
+.archiveContent ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.archiveDates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.archiveDates > div,
+.archiveCategories article {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg-strong);
+}
+
+.archiveDates dt {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.archiveDates dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.archiveCategories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.archiveCategories article p {
+  color: var(--text-muted);
+}
+
+@media (max-width: 760px) {
+  .archiveDates,
+  .archiveCategories {
+    grid-template-columns: 1fr;
+  }
+}
+
 .fullTerms {
   display: inline-flex;
   align-items: center;
